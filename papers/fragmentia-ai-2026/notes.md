@@ -4,7 +4,7 @@
 - 저널: Cell Reports Medicine 7(7):102866, 2026-07-21 (온라인 2026-06-12). DOI [10.1016/j.xcrm.2026.102866](https://doi.org/10.1016/j.xcrm.2026.102866), PMID 42285091
 - 무료 전문: [PMC13400139](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/)
 - 코드 / 데이터: `확인 필요`
-- PDF: `paper.pdf` (직접 받아 넣어야 함)
+- PDF: [`paper.pdf`](paper.pdf)
 - 보조 논문: Fragmentia-AI lymphoma (Cell Commun Signal 2026, DOI [10.1186/s12964-026-03115-4](https://doi.org/10.1186/s12964-026-03115-4), 오픈 액세스)
 
 > 표시 규칙: 초록과 그림 설명에서 확인한 내용은 그대로 적고, 추정한 내용은 `추정`, 아직 못 본 내용은 `확인 필요`를 붙였습니다.

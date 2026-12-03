@@ -10,8 +10,10 @@
 
 ## PDF
 
-각 폴더에 `paper.pdf`로 넣습니다. 작업 환경의 네트워크 정책으로 자동 다운로드가 막혀 있어, 아래 링크에서 직접 받아 넣어야 합니다.
+각 폴더의 `paper.pdf`가 원문입니다.
 
-- MRD-EDGE 저자 원고 (무료): https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/
-- Fragmentia-AI 전문 (무료): https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/
-- Fragmentia-AI 림프종 (오픈 액세스, 보조): https://link.springer.com/article/10.1186/s12964-026-03115-4
+- MRD-EDGE: PMC 저자 원고 ([PMC7616143](https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/))
+- Fragmentia-AI: PMC 전문 ([PMC13400139](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/))
+- Fragmentia-AI 림프종 후속 논문: `fragmentia-ai-2026/lymphoma-followup.pdf` ([Springer, 오픈 액세스](https://link.springer.com/article/10.1186/s12964-026-03115-4))
+
+저장소가 비공개이므로 개인 학습용으로 보관합니다. 외부 공개 시에는 PDF를 빼야 합니다.
