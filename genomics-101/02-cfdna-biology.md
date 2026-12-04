@@ -1,8 +1,8 @@
-# 02. cfDNA 생물학
+# 02. cfDNA Biology (cfDNA 생물학)
 
 > 이 파일은 14일 학습 중 실제로 필요했던 배경지식이 쌓이는 곳이다. 항목은 등장한 순서대로 추가된다.
 
-## cfDNA는 어디서 오나
+## Origin of cfDNA (cfDNA는 어디서 오나)
 
 - **한 줄**: 몸의 세포가 죽거나 교체될 때 DNA가 잘려 혈장으로 나온다. 건강한 사람의 cfDNA는 대부분 혈액세포에서 오고, 간 등 다른 조직에서도 일부 온다.
 - **ML 비유**: 여러 서비스의 로그가 한 스트림으로 섞여 들어온다. 소스 태그는 없다.
@@ -11,7 +11,7 @@
 - **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2)) (cfDNA 중 일부만 ctDNA, 그중 일부만 변이 보유)
 - **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
 
-## ctDNA
+## ctDNA, circulating tumor DNA (순환 종양 DNA)
 
 - **한 줄**: cfDNA 중 암세포에서 온 것. 암세포의 체세포 변이를 그대로 담고 있다.
 - **조금 더**: ctDNA 조각은 정상 cfDNA와 섞여 있고 꼬리표가 없다. 변이 위치를 덮은 조각이면 변이로, 아니면 길이·끝 서열 같은 모양으로만 구분할 수 있다. 변이를 담은 ctDNA는 ctDNA 중에서도 일부다.
@@ -19,14 +19,14 @@
 - **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2))
 - **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
 
-## Tumor fraction (TF)
+## Tumor fraction, TF (종양 분율)
 
 - **한 줄**: 혈장 cfDNA 중 ctDNA의 비율.
 - **ML 비유**: 샘플 안의 양성 클래스 사전확률. MRD 상황에서는 10⁻⁴~10⁻⁶이라 백만 개 중 하나를 찾는 문제가 된다.
 - **조금 더**: TF는 종양 크기와 종양이 DNA를 얼마나 내놓는지(shedding)에 따라 다르다. 같은 크기여도 암종마다 차이가 크다.
 - **논문에서는**: [논문] MRD-EDGE가 잰 수술 전 TF 중앙값은 3기 대장암 1.1×10⁻⁴, 선종 8.0×10⁻⁶ (Results, Fig. 4c 문단). MRD-EDGE의 출력 자체가 TF 추정치다. (처음 나온 곳: Day 1, MRD-EDGE Abstract)
 
-## cfDNA에는 엄마 판과 아빠 판이 모두 있다
+## Both parental haplotypes in cfDNA (cfDNA에는 엄마 판과 아빠 판이 모두 있다)
 
 - **한 줄**: cfDNA를 내놓는 세포는 모두 내 세포다. 그 세포마다 엄마 판과 아빠 판이 함께 있으니, 혈장 cfDNA에도 두 판에서 온 조각이 섞여 있다.
 - **ML 비유**: 레플리카 두 개에서 나온 로그가 섞인 것.
@@ -34,7 +34,7 @@
 - **논문에서는**: [논문] MRD-EDGE_CNV의 BAF가 이 원리를 쓴다. 이형접합 위치에서 엄마 판:아빠 판 조각 비율이 50:50에서 벗어나는지 본다 (→ 06). (처음 나온 곳: Day 1, 질답)
 - **그림**: [NHGRI: Haplotype](https://www.genome.gov/genetics-glossary/haplotype)
 
-## 조각 길이 약 167 bp와 뉴클레오솜
+## Fragment length ~167 bp and the nucleosome (조각 길이 약 167 bp와 뉴클레오솜)
 
 - **한 줄**: DNA는 히스톤 단백질 덩어리에 약 147 bp씩 감겨 있다(뉴클레오솜). 그 사이 연결 부분(linker)은 효소에 잘리기 쉽다. 그래서 감긴 부분 + 짧은 linker인 약 167 bp 조각이 가장 많다.
 - **ML 비유**: 길이 분포가 구조적 사전 분포를 가진다. 피크가 하나 뚜렷하고 약 10 bp 주기의 잔물결이 있는 히스토그램이다.
@@ -43,7 +43,7 @@
 - **그림**: [NHGRI: Nucleosome](https://www.genome.gov/genetics-glossary/Nucleosome) · [Wikimedia: Basic units of chromatin structure](https://commons.wikimedia.org/wiki/File:Basic_units_of_chromatin_structure.svg) · Snyder 2016의 조각 길이 분포 그림
 - **더 보기**: 07 fragmentomics
 
-## 조각은 유전체 여기저기서 오고, 서로 겹친다
+## Fragment position, overlap, coverage (조각은 유전체 여기저기서 오고, 서로 겹친다)
 
 - **한 줄**: 조각마다 유전체의 다른 위치에서 오고, 같은 구간을 덮는 조각끼리 일부 겹치는 것이 정상이다. 한 위치를 덮는 조각 수가 그 위치의 깊이(coverage)다.
 - **ML 비유**: 긴 문자열에서 길이 약 167인 부분 문자열을 무작위에 가깝게 대량 샘플링한 것. 각 샘플이 어디서 왔는지는 정렬로 복원한다 (→ 03).

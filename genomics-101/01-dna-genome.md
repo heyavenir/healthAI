@@ -1,17 +1,21 @@
-# 01. DNA와 유전체, 참조 유전체
+# 01. DNA, Genome, Reference Genome (DNA와 유전체, 참조 유전체)
 
 > 이 파일은 14일 학습 중 실제로 필요했던 배경지식이 쌓이는 곳이다. 항목은 등장한 순서대로 추가된다.
 
-## 세포 → 핵 → 염색체 → DNA → 염기쌍
+## Cell → Nucleus → Chromosome → DNA → Base pair (세포 → 핵 → 염색체 → DNA → 염기쌍)
 
 - **한 줄**: 세포(cell) 안의 핵(nucleus)에 염색체(chromosome)가 있다. 염색체 하나는 긴 DNA 분자 하나가 단백질에 감겨 압축된 것이다. DNA는 염기쌍(base pair, bp)이 이어진 이중 나선이다.
 - **조금 더**: 염색체를 실타래로 보면 DNA는 실, 감는 실패는 히스톤 단백질이다. DNA가 히스톤에 감긴 단위를 뉴클레오솜(nucleosome)이라고 한다. 이 구조가 cfDNA 조각 길이를 정한다 (→ 02).
 - **주의**: DNA 대부분은 핵에 있지만, 미토콘드리아에도 작은 DNA(약 16.6 kb)가 따로 있다. 이 DNA는 엄마에게서만 물려받는다.
 - **논문에서는**: 두 논문 모두 이 구조를 전제로 깔고 따로 설명하지 않는다. (처음 나온 곳: Day 1, 질답)
-- **그림**: [Wikimedia: Chromosome DNA Gene](https://commons.wikimedia.org/wiki/File:Chromosome_DNA_Gene.svg) (세포→염색체→DNA→유전자) · [Wikimedia: Basic units of chromatin structure](https://commons.wikimedia.org/wiki/File:Basic_units_of_chromatin_structure.svg) (DNA→뉴클레오솜→염색체 압축)
+- **그림**: [Wikimedia: Chromosome DNA Gene](https://commons.wikimedia.org/wiki/File:Chromosome_DNA_Gene.svg) (세포→염색체→DNA→유전자) · [Wikimedia: Basic units of chromatin structure](https://commons.wikimedia.org/wiki/File:Basic_units_of_chromatin_structure.svg) (DNA→뉴클레오솜→염색체 압축) · [NCI Visuals: DNA Structure](https://visualsonline.cancer.gov/details.cfm?imageid=10062) (세포·핵·염색체·뉴클레오솜·히스톤·유전자·염기쌍을 한 장에. Terese Winslow 저작권이라 링크만)
 - **더 보기**: [NHGRI Talking Glossary](https://www.genome.gov/genetics-glossary) (용어마다 공개 그림이 있다) · [Shalom Education: 진핵·원핵세포](https://www.shalom-education.com/courses/gcse-biology/lessons/cell-biology/topic/eukaryotes-and-prokaryotes/) (세포 구조와 DNA 위치, 그림 포함)
 
-## 염색체 46개 = 23쌍
+![세포핵, 염색체, DNA와 유전자 (Cleveland Clinic)](https://my.clevelandclinic.org/-/scassets/images/org/health/articles/dna.jpg)
+
+*출처: [Cleveland Clinic, "DNA: The Story of You"](https://my.clevelandclinic.org/health/body/dna). 세포핵 → 염색체 → DNA, 유전자 위치 표시. 저작권은 Cleveland Clinic에 있다. 원본 주소를 그대로 불러오므로 원본이 바뀌면 안 보일 수 있다.*
+
+## Chromosomes: 46 = 23 pairs (염색체 46개 = 23쌍)
 
 - **한 줄**: 사람의 체세포에는 염색체가 46개 있다. 1~22번 상염색체가 2개씩, 그리고 성염색체 2개(여성 XX, 남성 XY)다. 각 쌍의 하나는 엄마에게서, 하나는 아빠에게서 왔다.
 - **ML 비유**: 같은 스키마를 가진 테이블 두 벌(엄마 판, 아빠 판). 컬럼(위치)은 같고 일부 값만 다르다.
@@ -19,13 +23,13 @@
 - **그림**: [Wikimedia: Human karyotype](https://commons.wikimedia.org/wiki/File:Human_karyotype.svg) (46개 염색체를 번호대로 늘어놓은 핵형)
 - **논문에서는**: (처음 나온 곳: Day 1, 질답)
 
-## 유전체 크기: 30억 bp와 60억 bp
+## Genome size: ~3 Gb vs ~6 Gb (유전체 크기: 30억 bp와 60억 bp)
 
 - **한 줄**: "사람 유전체 약 30억 bp"는 한 벌(염색체 23개) 기준이다. 체세포 하나에는 두 벌이 있으니 약 60억 bp가 들어 있다.
 - **조금 더**: 참조 유전체(→ 아래)도 한 벌 기준이다. 그래서 시퀀싱 깊이 "30x"는 한 벌 30억 bp를 평균 30번 덮는다는 뜻이다. 두 벌 각각으로는 평균 약 15번씩 덮는다.
 - **논문에서는**: [논문] MRD-EDGE 혈장 WGS 목표 깊이 30x. (처음 나온 곳: Day 1, 질답 / MRD-EDGE Methods)
 
-## 이중 나선과 상보 결합
+## Double helix and complementary base pairing (이중 나선과 상보 결합)
 
 - **한 줄**: DNA는 두 가닥이 꼬인 이중 나선이다. 마주 보는 염기는 A–T, G–C로만 짝을 짓는다. 이 짝 하나가 염기쌍(bp)이다.
 - **주의**: 이중 나선의 두 가닥은 "엄마 가닥, 아빠 가닥"이 아니다. 엄마 유래 염색체 하나 안에 이중 나선 하나(가닥 두 개)가 있고, 아빠 유래 염색체에도 따로 하나가 있다.
@@ -33,7 +37,7 @@
 - **그림**: [Wikimedia: DNA double helix](https://commons.wikimedia.org/wiki/File:DNA_double_helix.svg)
 - **논문에서는**: (처음 나온 곳: Day 1, 질답)
 
-## 상동염색체, 대립유전자, 이형접합
+## Homologous chromosomes, allele, heterozygous (상동염색체, 대립유전자, 이형접합)
 
 - **한 줄**: 같은 번호의 두 염색체(엄마 판, 아빠 판)를 상동염색체라 한다. 같은 위치에 있는 서로 다른 버전을 대립유전자(allele)라 한다. 한 위치에서 두 판의 염기가 다르면 이형접합(heterozygous), 같으면 동형접합(homozygous)이다.
 - **ML 비유**: 같은 키에 대해 두 레플리카의 값이 다른 경우가 이형접합이다.
@@ -46,7 +50,7 @@
 - **그림**: [NHGRI: Allele](https://www.genome.gov/genetics-glossary/Allele) · [NHGRI: Homozygous](https://www.genome.gov/genetics-glossary/homozygous) · [NHGRI: Crossing Over](https://www.genome.gov/genetics-glossary/Crossing-Over)
 - **더 보기**: [NHGRI: Polymorphism](https://www.genome.gov/genetics-glossary/Polymorphism) · [NHGRI: Human Genomic Variation](https://www.genome.gov/about-genomics/educational-resources/fact-sheets/human-genomic-variation)
 
-## 참조 유전체 (reference genome)
+## Reference genome (참조 유전체)
 
 - **한 줄**: 좌표계로 쓰는 표준 사람 유전체 한 벌이다. 판이 여럿이고(GRCh37 = hg19, GRCh38 = hg38), 판마다 좌표가 다르다.
 - **ML 비유**: 스키마와 기준 버전. 모든 리드는 이 기준에 대한 diff로 표현된다. 판이 다른 데이터를 섞으면 조인 키가 어긋난다(liftover 필요).
