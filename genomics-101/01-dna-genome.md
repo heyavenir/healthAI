@@ -9,7 +9,7 @@
 - **주의**: DNA 대부분은 핵에 있지만, 미토콘드리아에도 작은 DNA(약 16.6 kb)가 따로 있다. 이 DNA는 엄마에게서만 물려받는다.
 - **논문에서는**: 두 논문 모두 이 구조를 전제로 깔고 따로 설명하지 않는다. (처음 나온 곳: Day 1, 질답)
 - **그림**: [Wikimedia: Chromosome DNA Gene](https://commons.wikimedia.org/wiki/File:Chromosome_DNA_Gene.svg) (세포→염색체→DNA→유전자) · [Wikimedia: Basic units of chromatin structure](https://commons.wikimedia.org/wiki/File:Basic_units_of_chromatin_structure.svg) (DNA→뉴클레오솜→염색체 압축)
-- **더 보기**: [NHGRI Talking Glossary](https://www.genome.gov/genetics-glossary) (용어마다 공개 그림이 있다)
+- **더 보기**: [NHGRI Talking Glossary](https://www.genome.gov/genetics-glossary) (용어마다 공개 그림이 있다) · [Shalom Education: 진핵·원핵세포](https://www.shalom-education.com/courses/gcse-biology/lessons/cell-biology/topic/eukaryotes-and-prokaryotes/) (세포 구조와 DNA 위치, 그림 포함)
 
 ## 염색체 46개 = 23쌍
 

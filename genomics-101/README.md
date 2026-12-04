@@ -37,7 +37,7 @@ ML 엔지니어를 위한 유전체 기초입니다. 목표는 교과서를 떼�
 | # | 주제 | 자료 |
 |---|---|---|
 | 00 | 큰 그림 | ★ [NCI: MRD 정의](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/minimal-residual-disease) · *암: 만병의 황제의 역사* · 두 논문의 Introduction |
-| 01 | DNA와 유전체 | ★ [Khan Academy Biology](https://www.khanacademy.org/science/biology) · [NHGRI Talking Glossary](https://www.genome.gov/genetics-glossary) · [Rosalind](https://rosalind.info/) |
+| 01 | DNA와 유전체 | ★ [Khan Academy Biology](https://www.khanacademy.org/science/biology) · [NHGRI Talking Glossary](https://www.genome.gov/genetics-glossary) · [Rosalind](https://rosalind.info/) · [Shalom: 진핵·원핵세포](https://www.shalom-education.com/courses/gcse-biology/lessons/cell-biology/topic/eukaryotes-and-prokaryotes/) |
 | 02 | cfDNA 생물학 | ★ [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/) · [Khan Academy: DNA와 염색질](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/regulation-of-gene-expression-and-cell-specialization/v/dna-and-chromatin-regulation) |
 | 03 | 시퀀싱과 데이터 포맷 | ★ [Illumina NGS Tutorials](https://www.illumina.com/science/technology/next-generation-sequencing/beginners/tutorials.html) · [SBS 영상](https://www.illumina.com/company/video-hub/fCd6B5HRaZ8.html) · [SAM 명세](https://github.com/samtools/hts-specs) · [pysam](https://pysam.readthedocs.io/) · [Coursera Genomic Data Science](https://www.coursera.org/specializations/genomic-data-science) |
 | 04 | 변이와 VAF | ★ [GDC DNA-Seq 파이프라인](https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/DNA_Seq_Variant_Calling_Pipeline) · [GATK Mutect2](https://gatk.broadinstitute.org/hc/en-us/articles/360035894731-Mutect2) · [Zviran 2020 (PMC8108131)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8108131/) |
