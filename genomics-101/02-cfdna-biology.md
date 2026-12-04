@@ -8,7 +8,7 @@
 - **ML 비유**: 여러 서비스의 로그가 한 스트림으로 섞여 들어온다. 소스 태그는 없다.
 - **조금 더**: 기원 조직마다 염색질 구조가 달라서 조각이 잘리는 위치도 다르다. 그래서 조각 패턴으로 기원 조직(tissue of origin)을 거꾸로 추정할 수 있다. Fragmentia Introduction이 말하는 fragmentomics의 근거가 바로 이것이다.
 - **논문에서는**: [논문] Fragmentia-AI Introduction: "the fragmentome reflects the chromatin accessibility and nucleosomal organization of the tissue of origin". (처음 나온 곳: Day 1, 질답 / Fragmentia-AI Introduction 2문단)
-- **그림**: [Fragmentia-AI Fig 1A](../papers/fragmentia-ai-2026/paper.pdf) (cfDNA 중 일부만 ctDNA, 그중 일부만 변이 보유)
+- **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2)) (cfDNA 중 일부만 ctDNA, 그중 일부만 변이 보유)
 - **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
 
 ## cfDNA에는 엄마 판과 아빠 판이 모두 있다
