@@ -29,6 +29,8 @@
 - **한 줄**: 종양 조직을 먼저 시퀀싱해 그 환자의 변이 목록을 만들고 혈액에서 추적하면 tumor-informed, 혈액만 보면 plasma-only(tumor-naive)다.
 - **ML 비유**: 환자별 prior가 있는 탐지 vs prior 없는 범용 분류기.
 - **논문에서는**: MRD-EDGE는 기본이 tumor-informed이고, 신호 대 잡음이 충분히 커져서 흑색종·폐암에서는 plasma-only도 해 보였다. Fragmentia-AI는 처음부터 변이에 의존하지 않는다. (처음 나온 곳: Day 1, MRD-EDGE Abstract / Fragmentia-AI Fig 1A)
+- **조금 더**: tumor-naive 방식이 쓰는 신호는 여러 가지다. 암에서 흔한 변이(공유 driver), DNA 메틸화 패턴, 복제수 변이(CNV), 조각 길이·위치·끝 서열(fragmentomics)이 있다. 환자별 변이 목록 대신 "암 유래 조각이 정상 조각과 통계적으로 다른 점"을 쓰는 셈이다 (→ 04, 06, 07).
+- **그림**: [Fragmentia-AI Fig 1A](../papers/fragmentia-ai-2026/paper.pdf) (변이 의존 vs 비의존)
 
 ## 표적 패널과 WGS
 

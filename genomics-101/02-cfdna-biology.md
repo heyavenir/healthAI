@@ -1,0 +1,36 @@
+# 02. cfDNA 생물학
+
+> 이 파일은 14일 학습 중 실제로 필요했던 배경지식이 쌓이는 곳이다. 항목은 등장한 순서대로 추가된다.
+
+## cfDNA는 어디서 오나
+
+- **한 줄**: 몸의 세포가 죽거나 교체될 때 DNA가 잘려 혈장으로 나온다. 건강한 사람의 cfDNA는 대부분 혈액세포에서 오고, 간 등 다른 조직에서도 일부 온다.
+- **ML 비유**: 여러 서비스의 로그가 한 스트림으로 섞여 들어온다. 소스 태그는 없다.
+- **조금 더**: 기원 조직마다 염색질 구조가 달라서 조각이 잘리는 위치도 다르다. 그래서 조각 패턴으로 기원 조직(tissue of origin)을 거꾸로 추정할 수 있다. Fragmentia Introduction이 말하는 fragmentomics의 근거가 바로 이것이다.
+- **논문에서는**: [논문] Fragmentia-AI Introduction: "the fragmentome reflects the chromatin accessibility and nucleosomal organization of the tissue of origin". (처음 나온 곳: Day 1, 질답 / Fragmentia-AI Introduction 2문단)
+- **그림**: [Fragmentia-AI Fig 1A](../papers/fragmentia-ai-2026/paper.pdf) (cfDNA 중 일부만 ctDNA, 그중 일부만 변이 보유)
+- **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
+
+## cfDNA에는 엄마 판과 아빠 판이 모두 있다
+
+- **한 줄**: cfDNA를 내놓는 세포는 모두 내 세포다. 그 세포마다 엄마 판과 아빠 판이 함께 있으니, 혈장 cfDNA에도 두 판에서 온 조각이 섞여 있다.
+- **ML 비유**: 레플리카 두 개에서 나온 로그가 섞인 것.
+- **주의**: 조각 하나가 어느 판에서 왔는지는 대부분 알 수 없다. 조각이 이형접합 위치를 덮을 때만 그 위치의 염기로 판을 구분할 수 있다. 사람 유전체에서 이형접합 위치는 대략 1 kb당 1개 안팎이라 [배경, 근사], 약 167 bp 조각 대부분은 그런 위치를 덮지 않는다. 판을 이어 붙이는 작업을 phasing, 한 판의 염기 조합을 haplotype이라 부른다.
+- **논문에서는**: [논문] MRD-EDGE_CNV의 BAF가 이 원리를 쓴다. 이형접합 위치에서 엄마 판:아빠 판 조각 비율이 50:50에서 벗어나는지 본다 (→ 06). (처음 나온 곳: Day 1, 질답)
+- **그림**: [NHGRI: Haplotype](https://www.genome.gov/genetics-glossary/haplotype)
+
+## 조각 길이 약 167 bp와 뉴클레오솜
+
+- **한 줄**: DNA는 히스톤 단백질 덩어리에 약 147 bp씩 감겨 있다(뉴클레오솜). 그 사이 연결 부분(linker)은 효소에 잘리기 쉽다. 그래서 감긴 부분 + 짧은 linker인 약 167 bp 조각이 가장 많다.
+- **ML 비유**: 길이 분포가 구조적 사전 분포를 가진다. 피크가 하나 뚜렷하고 약 10 bp 주기의 잔물결이 있는 히스토그램이다.
+- **주의**: 167 bp는 최빈값이지 모든 조각의 길이가 아니다. 더 짧은 조각(100~150 bp)과 두 뉴클레오솜 길이(약 330 bp) 조각도 있다. 종양 유래 조각은 평균적으로 더 짧은 쪽으로 치우친다는 보고가 많다.
+- **논문에서는**: [논문] MRD-EDGE는 조각 길이 40~240 bp를 쓰고 길이를 피처로 넣는다. Fragmentia-AI는 attention이 높은 상위 조각이 더 짧다고 보고한다 (학습셋 154.53 vs 166.15 bp, Figure S9A). (처음 나온 곳: Day 1, 질답)
+- **그림**: [NHGRI: Nucleosome](https://www.genome.gov/genetics-glossary/Nucleosome) · [Wikimedia: Basic units of chromatin structure](https://commons.wikimedia.org/wiki/File:Basic_units_of_chromatin_structure.svg) · Snyder 2016의 조각 길이 분포 그림
+- **더 보기**: 07 fragmentomics
+
+## 조각은 유전체 여기저기서 오고, 서로 겹친다
+
+- **한 줄**: 조각마다 유전체의 다른 위치에서 오고, 같은 구간을 덮는 조각끼리 일부 겹치는 것이 정상이다. 한 위치를 덮는 조각 수가 그 위치의 깊이(coverage)다.
+- **ML 비유**: 긴 문자열에서 길이 약 167인 부분 문자열을 무작위에 가깝게 대량 샘플링한 것. 각 샘플이 어디서 왔는지는 정렬로 복원한다 (→ 03).
+- **주의**: 위치가 완전히 무작위는 아니다. 뉴클레오솜이 자주 놓이는 자리는 보호되고, 열린 염색질 자리는 잘 잘린다. 그래서 조각의 시작·끝 위치와 끝 서열(end motif)에 기원 조직의 흔적이 남는다. 또 시작과 끝이 정확히 같은 조각 두 개는 PCR로 복제된 중복(duplicate)일 수 있다 (→ 03, UMI).
+- **논문에서는**: [논문] Fragmentia-AI는 조각 좌표를 ±6 bp 넓혀 참조 서열을 잘라 입력으로 쓴다. 조각의 위치·길이·끝이 곧 신호다. (처음 나온 곳: Day 1, 질답)
