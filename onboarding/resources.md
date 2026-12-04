@@ -15,6 +15,7 @@ genomics-101 주제 번호와 연결했습니다. 전부 볼 필요는 없고, �
 | 자료 | 링크 | 주제 | 왜 |
 |---|---|---|---|
 | Khan Academy Biology | [Biology 전체](https://www.khanacademy.org/science/biology), [유전자 발현과 조절 단원](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation), [DNA와 염색질 조절 영상](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/regulation-of-gene-expression-and-cell-specialization/v/dna-and-chromatin-regulation) | 01, 02 | 짧은 영상. 고등학교 생물을 빠르게 복구 |
+| Shalom Education GCSE Biology: 진핵·원핵세포 | [Eukaryotes and Prokaryotes](https://www.shalom-education.com/courses/gcse-biology/lessons/cell-biology/topic/eukaryotes-and-prokaryotes/) | 01 | 세포 구조와 DNA가 어디 있는지(진핵세포는 핵 안). 그림 있음. 무료는 월 10개 노트 제한 |
 | NHGRI Talking Glossary | [genome.gov/genetics-glossary](https://www.genome.gov/genetics-glossary) | 전체 | 용어 하나당 짧은 설명, 그림, 음성. glossary.md를 채울 때 참고 |
 | NCI 암 용어 사전 | [MRD 정의](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/minimal-residual-disease), [무재발 생존](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/relapse-free-survival) | 00, 09 | 임상 용어를 정확한 정의로 확인 |
 | Illumina NGS 입문 | [NGS Tutorials](https://www.illumina.com/science/technology/next-generation-sequencing/beginners/tutorials.html), [Sequencing by Synthesis 3D 영상](https://www.illumina.com/company/video-hub/fCd6B5HRaZ8.html) | 03, 05 | 리드가 어떻게 만들어지고 오류가 어디서 생기는지 |
