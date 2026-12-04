@@ -27,12 +27,12 @@ Fig 1A [논문]: 혈장 cfDNA 격자 중 일부만 ctDNA, 그중 더 일부만 �
 
 | 개념 | 한 줄 | 정리된 곳 |
 |---|---|---|
-| 암과 체세포 변이 | 태어난 뒤 한 세포에 쌓인 변이가 통제 없는 증식을 만든다 | `genomics-101/00-big-picture.md` |
-| cfDNA / ctDNA | 혈액에 떠다니는 DNA 조각 / 그중 암세포에서 온 것 | `genomics-101/00-big-picture.md` |
-| Tumor fraction (TF) | cfDNA 중 ctDNA 비율 | `genomics-101/00-big-picture.md` |
-| MRD | 치료 후 영상에 안 보이게 남은 암 | `genomics-101/00-big-picture.md` |
-| Tumor-informed / plasma-only | 종양 조직의 변이 목록을 쓰나, 혈액만 보나 | `genomics-101/00-big-picture.md` |
-| 표적 패널 vs WGS | 좁고 깊게 vs 넓고 얕게 | `genomics-101/00-big-picture.md` (Day 3에 03으로 확장) |
+| 암과 체세포 변이 | 태어난 뒤 한 세포에 쌓인 변이가 통제 없는 증식을 만든다 | `genomics-101/04-variants-vaf.md` |
+| cfDNA / ctDNA | 혈액에 떠다니는 DNA 조각 / 그중 암세포에서 온 것 | `genomics-101/02-cfdna-biology.md` |
+| Tumor fraction (TF) | cfDNA 중 ctDNA 비율 | `genomics-101/02-cfdna-biology.md` |
+| MRD | 치료 후 영상에 안 보이게 남은 암 | `genomics-101/09-clinical.md` |
+| Tumor-informed / plasma-only | 종양 조직의 변이 목록을 쓰나, 혈액만 보나 | `genomics-101/04-variants-vaf.md` |
+| 표적 패널 vs WGS | 좁고 깊게 vs 넓고 얕게 | `genomics-101/03-sequencing-formats.md` |
 
 ## 읽으면서 답할 질문
 

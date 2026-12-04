@@ -8,8 +8,23 @@
 - **ML 비유**: 여러 서비스의 로그가 한 스트림으로 섞여 들어온다. 소스 태그는 없다.
 - **조금 더**: 기원 조직마다 염색질 구조가 달라서 조각이 잘리는 위치도 다르다. 그래서 조각 패턴으로 기원 조직(tissue of origin)을 거꾸로 추정할 수 있다. Fragmentia Introduction이 말하는 fragmentomics의 근거가 바로 이것이다.
 - **논문에서는**: [논문] Fragmentia-AI Introduction: "the fragmentome reflects the chromatin accessibility and nucleosomal organization of the tissue of origin". (처음 나온 곳: Day 1, 질답 / Fragmentia-AI Introduction 2문단)
-- **그림**: [Fragmentia-AI Fig 1A](../papers/fragmentia-ai-2026/paper.pdf) (cfDNA 중 일부만 ctDNA, 그중 일부만 변이 보유)
+- **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2)) (cfDNA 중 일부만 ctDNA, 그중 일부만 변이 보유)
 - **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
+
+## ctDNA
+
+- **한 줄**: cfDNA 중 암세포에서 온 것. 암세포의 체세포 변이를 그대로 담고 있다.
+- **조금 더**: ctDNA 조각은 정상 cfDNA와 섞여 있고 꼬리표가 없다. 변이 위치를 덮은 조각이면 변이로, 아니면 길이·끝 서열 같은 모양으로만 구분할 수 있다. 변이를 담은 ctDNA는 ctDNA 중에서도 일부다.
+- **논문에서는**: 두 논문 모두 첫 문장이 ctDNA다. [논문] Fragmentia-AI Introduction: 변이를 가진 ctDNA 분자는 소수라 대부분의 시퀀싱 정보가 버려진다. (처음 나온 곳: Day 1, MRD-EDGE Abstract / Fragmentia-AI Introduction 1–2문단)
+- **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2))
+- **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
+
+## Tumor fraction (TF)
+
+- **한 줄**: 혈장 cfDNA 중 ctDNA의 비율.
+- **ML 비유**: 샘플 안의 양성 클래스 사전확률. MRD 상황에서는 10⁻⁴~10⁻⁶이라 백만 개 중 하나를 찾는 문제가 된다.
+- **조금 더**: TF는 종양 크기와 종양이 DNA를 얼마나 내놓는지(shedding)에 따라 다르다. 같은 크기여도 암종마다 차이가 크다.
+- **논문에서는**: [논문] MRD-EDGE가 잰 수술 전 TF 중앙값은 3기 대장암 1.1×10⁻⁴, 선종 8.0×10⁻⁶ (Results, Fig. 4c 문단). MRD-EDGE의 출력 자체가 TF 추정치다. (처음 나온 곳: Day 1, MRD-EDGE Abstract)
 
 ## cfDNA에는 엄마 판과 아빠 판이 모두 있다
 

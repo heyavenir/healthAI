@@ -11,7 +11,7 @@ ML 엔지니어를 위한 유전체 기초입니다. 목표는 교과서를 떼�
 
 | # | 주제 | 왜 필요한가 (논문 연결) | 핵심 개념 | ML 비유 | 상태 |
 |---|---|---|---|---|---|
-| 00 | 큰 그림: 암, ctDNA, MRD | 두 논문의 Introduction 전체 | 암과 재발, 액체생검, MRD, 수술 후 보조치료(adjuvant) | 문제 정의, 비즈니스 맥락 | [Day 1 시작](00-big-picture.md) |
+| 00 | 큰 그림 (지도) | 두 논문의 Introduction 전체 | 암과 재발, 액체생검, MRD, 수술 후 보조치료(adjuvant) | 문제 정의, 비즈니스 맥락 | [Day 1 시작](00-big-picture.md) |
 | 01 | DNA와 유전체, 참조 유전체 | 모든 그림의 전제 | 염기, 염색체, 유전자, hg38, 좌표계 | 데이터 모델, 스키마, 기준 버전 | [Day 1 시작](01-dna-genome.md) |
 | 02 | cfDNA 생물학 | 왜 조각이 약 167 bp인지가 두 논문의 출발점 | 세포 사멸, 뉴클레오솜(nucleosome), 혈액 속 cfDNA의 기원, ctDNA 비율 | 여러 소스가 섞인 로그 스트림 | [Day 1 시작](02-cfdna-biology.md) |
 | 03 | 시퀀싱과 데이터 포맷 | MRD-EDGE의 WGS 파이프라인, Fragmentia의 입력 | NGS, read, paired-end, FASTQ→BAM, 정렬(BWA), depth (read depth 43회), 중복(duplicate), UMI (14회) | 노이즈 있는 샘플링 센서, ETL | [Day 1 시작](03-sequencing-formats.md) |
@@ -20,7 +20,7 @@ ML 엔지니어를 위한 유전체 기초입니다. 목표는 교과서를 떼�
 | 06 | 복제수 변이(CNV)와 이수성 | MRD-EDGE_CNV (aneuploidy 21회, copy number 21회) | CNV, aneuploidy, read depth, B-allele frequency, ichorCNA | 구간별 카운트 이상치 탐지 | 예정 |
 | 07 | Fragmentomics | 두 논문 공통 (fragment length 42회), Fragmentia의 근거 | 조각 길이 분포, 짧은 종양 조각, 말단 서열(end motif), GC 편향, 뉴클레오솜 위치 | 메타데이터 feature engineering | 예정 |
 | 08 | DNA 언어 모델과 MIL | Fragmentia-AI의 모델 구조 | BPE 토큰화, DNABERT-2, CLS, attention MIL, LoRA | (ML 쪽이라 빠르게) 도메인 특이점만 | [Day 1 시작 (MIL)](08-dna-lm-mil.md) |
-| 09 | 임상 평가 지표 | 두 논문의 결과 그림 전부 | 민감도/특이도 (AUC 34회씩), 고정 특이도에서의 민감도, lead time, Kaplan-Meier, hazard ratio, 재발 | 평가 지표, 생존 분석 | 예정 |
+| 09 | 임상 맥락과 평가 지표 | 두 논문의 결과 그림 전부 | 민감도/특이도 (AUC 34회씩), 고정 특이도에서의 민감도, lead time, Kaplan-Meier, hazard ratio, 재발 | 평가 지표, 생존 분석 | [Day 1 시작](09-clinical.md) |
 
 ## 왜 이 순서인가
 
@@ -45,7 +45,7 @@ ML 엔지니어를 위한 유전체 기초입니다. 목표는 교과서를 떼�
 | 06 | CNV와 이수성 | ★ [ichorCNA](https://github.com/broadinstitute/ichorCNA) · [NHGRI Glossary: copy number variation](https://www.genome.gov/genetics-glossary) |
 | 07 | Fragmentomics | ★ [Fragmentomics 리뷰 (PubMed 41043439)](https://pubmed.ncbi.nlm.nih.gov/41043439/) · [DELFI (PubMed 31142840)](https://pubmed.ncbi.nlm.nih.gov/31142840/) · [Snyder 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/) |
 | 08 | DNA 언어 모델과 MIL | ★ [DNABERT-2 (arXiv)](https://arxiv.org/abs/2306.15006) · [GitHub](https://github.com/MAGICS-LAB/DNABERT_2) · [cfDNA AI/ML 리뷰 (Genome Research)](https://genome.cshlp.org/content/35/1/1.full) |
-| 09 | 임상 평가 지표 | ★ [Kaplan-Meier 가이드 (PMC3932959)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3932959/) · [NCI: 무재발 생존](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/relapse-free-survival) |
+| 09 | 임상 맥락과 평가 지표 | ★ [Kaplan-Meier 가이드 (PMC3932959)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3932959/) · [NCI: 무재발 생존](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/relapse-free-survival) |
 
 ## 주제별 완료 기준
 

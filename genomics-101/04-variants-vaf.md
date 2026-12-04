@@ -2,6 +2,13 @@
 
 > 이 파일은 14일 학습 중 실제로 필요했던 배경지식이 쌓이는 곳이다. 항목은 등장한 순서대로 추가된다.
 
+## 암과 체세포 변이
+
+- **한 줄**: 암은 한 세포에 체세포 변이가 쌓여 통제 없이 증식하고, 그 자손(클론)이 퍼지는 병이다. 그래서 같은 종양의 세포들은 같은 변이 집합을 공유한다.
+- **조금 더**: 이 "공유된 변이 집합"이 종양의 지문이다. tumor-informed MRD는 이 지문을 혈액에서 찾는다. 종양 안에도 하위 클론이 있어 일부 변이는 일부 세포에만 있다.
+- **논문에서는**: MRD-EDGE가 추적하는 신호가 바로 이 체세포 SNV와 CNV다. (처음 나온 곳: Day 1, MRD-EDGE Abstract)
+- **그림**: [NHGRI: Mutation](https://www.genome.gov/genetics-glossary/Mutation)
+
 ## 생식세포 변이 vs 체세포 변이
 
 - **한 줄**: 생식세포 변이(germline variant)는 부모에게 물려받아 몸의 모든 세포에 있다. 체세포 변이(somatic mutation)는 태어난 뒤 특정 세포에서 새로 생겨, 그 세포의 자손에게만 있다. 암은 체세포 변이가 쌓여 생긴다.
@@ -25,3 +32,11 @@
 - **주의**: 혈장에서 암 변이를 새로 "호출"하기는 매우 어렵다. 한 위치를 덮는 리드가 30개 정도인데, 그중 암 조각은 TF만큼(예: 10⁻⁴)뿐이기 때문이다. 그래서 tumor-informed 방식은 조직에서 호출한 목록을 혈장에서 "조회"한다.
 - **논문에서는**: [논문] MRD-EDGE는 종양·정상 WGS에서 MuTect2, Strelka2, Lancet으로 변이를 호출한다 (Methods). (처음 나온 곳: Day 1, 질답)
 - **더 보기**: [GATK Mutect2](https://gatk.broadinstitute.org/hc/en-us/articles/360035894731-Mutect2)
+
+## Tumor-informed와 plasma-only
+
+- **한 줄**: 종양 조직을 먼저 시퀀싱해 그 환자의 변이 목록을 만들고 혈액에서 추적하면 tumor-informed, 혈액만 보면 plasma-only(tumor-naive)다.
+- **ML 비유**: 환자별 prior가 있는 탐지 vs prior 없는 범용 분류기. 전자는 환자마다 조직 시퀀싱이라는 비싼 feature 수집이 필요하다.
+- **조금 더**: tumor-naive 방식이 쓰는 신호는 여러 가지다. 암에서 흔한 변이(공유 driver), DNA 메틸화 패턴, 복제수 변이(CNV), 조각 길이·위치·끝 서열(fragmentomics)이 있다 (→ 06, 07).
+- **논문에서는**: MRD-EDGE는 기본이 tumor-informed이고, 신호 대 잡음이 충분히 커져서 흑색종·폐암에서는 plasma-only도 해 보였다. Fragmentia-AI는 처음부터 변이에 의존하지 않는다. (처음 나온 곳: Day 1, MRD-EDGE Abstract / Fragmentia-AI Fig 1A)
+- **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2))
