@@ -59,11 +59,18 @@
 | tumor-informed | 환자의 종양 조직을 먼저 시퀀싱해 찾은 변이를 혈액에서 추적 | 환자별 prior가 있는 탐지 | MRD-EDGE |
 | tumor-naive / plasma-only | 종양 조직 없이 혈액만으로 판단 | prior 없는 일반 분류기 | 두 논문 |
 | 민감도 / 특이도 | 진짜 환자를 맞히는 비율 / 정상인을 맞히는 비율 | recall / TNR | 두 논문 |
+| 오류 억제 (error suppression) | 시퀀싱 오류의 특징을 배워 가짜 변이를 걸러냄 | 노이즈 클래스 모델링, precision 올리기 | Day 1, MRD-EDGE Intro |
+| 신호 강화 (signal enrichment) | 진짜 ctDNA 변이의 특징까지 배워 신호를 키움 | 양성 클래스 모델링, 판별 피처 추가 | Day 1, MRD-EDGE Intro |
+| MRDetect | MRD-EDGE의 전작. 혈장 WGS 변이 합산 + SVM 오류 억제 | 이전 버전 베이스라인 | Day 1, MRD-EDGE Intro |
+| 변이 의존 / 비의존 (mutation-dependent / -independent) | 변이를 가진 조각만 쓰나, 조각 구조로 모든 조각을 쓰나 | 라벨 붙은 소수 instance vs 라벨 없는 전체 instance | Day 1, Fragmentia-AI Fig 1A |
+| adjuvant / neoadjuvant | 수술 후 재발을 막는 보조 치료 / 수술 전 종양을 줄이는 치료 | (임상 맥락) | Day 1, MRD-EDGE Abstract |
+| ICI (면역관문억제제) | 면역세포의 브레이크를 풀어 암을 공격하게 하는 면역항암제 | (임상 맥락) | Day 1, MRD-EDGE Abstract |
 | DRAGEN MRD | Illumina의 tumor-informed WGS MRD 분석 도구. 통계적 노이즈 모델 | 규칙/통계 기반 베이스라인 | 14일 가이드 |
 
 ## 모델
 
 | 용어 | 한 줄 정의 | 처음 나온 곳 |
 |---|---|---|
-| MIL (multiple-instance learning) | 라벨이 bag(환자) 단위로만 있고 instance(조각) 라벨은 없는 학습 | Fragmentia-AI |
+| MIL (multiple-instance learning) | 라벨이 bag(환자) 단위로만 있고 instance(조각) 라벨은 없는 학습 | Day 1, Fragmentia-AI Intro |
+| SPS (stochastic pool sampling) | epoch마다 샘플당 조각을 새로 무작위 추출하는 증강 (학습 시 3,000개) | Day 1, Fragmentia-AI Intro |
 | DNABERT-2 | DNA 서열용 사전학습 트랜스포머. BPE 토크나이저 사용 | Fragmentia-AI 림프종 |
