@@ -1,8 +1,8 @@
-# 08. DNA 언어 모델과 MIL
+# 08. DNA Language Models and MIL (DNA 언어 모델과 MIL)
 
 > 이 파일은 14일 학습 중 실제로 필요했던 배경지식이 쌓이는 곳이다. 항목은 등장한 순서대로 추가된다.
 
-## MIL (multiple-instance learning)
+## MIL, multiple-instance learning (다중 인스턴스 학습)
 
 - **한 줄**: 라벨이 instance 하나하나가 아니라 instance 묶음(bag)에만 붙는 약지도학습이다. 표준 가정은 "bag 안에 양성 instance가 하나라도 있으면 양성"이다.
 - **ML 비유**: 병리 슬라이드 분류. 슬라이드에는 "암" 라벨만 있고, 수만 개 패치 중 어느 것이 암인지는 모른다.

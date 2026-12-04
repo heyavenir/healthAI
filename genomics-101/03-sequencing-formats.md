@@ -1,8 +1,8 @@
-# 03. 시퀀싱과 데이터 포맷
+# 03. Sequencing and Data Formats (시퀀싱과 데이터 포맷)
 
 > 이 파일은 14일 학습 중 실제로 필요했던 배경지식이 쌓이는 곳이다. 항목은 등장한 순서대로 추가된다.
 
-## Illumina 시퀀싱이 DNA를 읽는 방식
+## Illumina sequencing by synthesis (Illumina 시퀀싱이 DNA를 읽는 방식)
 
 - **한 줄**: 30억 bp를 한 번에 읽지 않는다. 수억 개의 짧은 조각을 병렬로, 끝에서부터 한 글자씩 읽는다.
 - **ML 비유**: 거대한 문서를 통째로 읽는 대신, 짧은 스니펫 수억 개를 병렬 OCR하는 것. 글자마다 신뢰도 점수(base quality)가 붙는다.
@@ -16,20 +16,20 @@
 - **그림**: [Wikipedia: Illumina dye sequencing](https://www.Wikipedia.org/wiki/Illumina_sequencing) (단계별 그림, Commons 라이선스) · [Illumina SBS 영상](https://www.illumina.com/company/video-hub/fCd6B5HRaZ8.html)
 - **더 보기**: [Illumina NGS Tutorials](https://www.illumina.com/science/technology/next-generation-sequencing/beginners/tutorials.html)
 
-## 리드와 paired-end
+## Read and paired-end (리드와 paired-end)
 
 - **한 줄**: 리드(read)는 조각 하나를 한쪽 끝에서 읽은 문자열이다. paired-end는 같은 조각을 양 끝에서 한 번씩 읽어 리드 두 개(R1, R2)를 만든다.
 - **ML 비유**: 샘플 하나에 대한 두 개의 독립 관측. 두 관측이 겹치는 구간에서 서로 다르면 둘 중 하나는 오류다.
 - **조금 더**: 리드 길이는 보통 100~150 bp다. cfDNA 조각은 약 167 bp라서 R1과 R2가 대부분 겹친다. 양 끝 좌표로 조각 길이도 바로 계산된다.
 - **논문에서는**: [논문] MRD-EDGE는 R1과 R2가 겹치는 구간에서 같은 변이를 보인 조각만 남긴다 (paired read concordance, Methods). 입력 텐서 18×240도 참조 서열, R1, R2를 나란히 인코딩한다 (Fig 1d). (처음 나온 곳: Day 1, 질답)
 
-## 정렬 (alignment, mapping)
+## Alignment / mapping (정렬)
 
 - **한 줄**: 리드가 참조 유전체의 어느 위치에서 왔는지 찾는 과정이다. 결과로 염색체, 시작 좌표, 방향, 정렬 신뢰도(MAPQ)가 붙는다.
 - **ML 비유**: 짧은 쿼리 문자열로 30억 자 인덱스를 근사 검색하는 것. 반복 서열처럼 여러 곳에 잘 맞는 리드는 MAPQ가 낮다. 정답 위치가 애매한 것이다.
 - **논문에서는**: [논문] MRD-EDGE는 BWA-MEM으로 GRCh38에 정렬한다. Fragmentia-AI는 GRCh37에 정렬하고 MAPQ≥30인 리드만 쓴다 (각 Methods). (처음 나온 곳: Day 1, 질답)
 
-## 포맷 순서: FASTA → FASTQ → BAM → VCF
+## File formats: FASTA → FASTQ → BAM → VCF (포맷 순서)
 
 - **한 줄**: 참조 유전체는 FASTA, 시퀀서가 낸 리드는 FASTQ, 정렬된 리드는 SAM/BAM, 찾아낸 변이 목록은 VCF에 담긴다.
 - **ML 비유**: FASTA = 기준 테이블, FASTQ = 원시 이벤트 로그(문자열 + 글자별 confidence), BAM = 위치로 정렬·인덱싱된 로그, VCF = 집계된 diff 리포트.
@@ -45,7 +45,7 @@
 - **논문에서는**: 두 모델 모두 BAM에서 입력을 만든다. MRD-EDGE는 종양·정상 조직 BAM에서 VCF(환자 변이 목록)를 만들고, 그 위치를 혈장 BAM에서 찾는다. (처음 나온 곳: Day 1, 질답. 실습은 Day 4)
 - **더 보기**: [SAM/BAM/VCF 명세 (hts-specs)](https://github.com/samtools/hts-specs) · [pysam](https://pysam.readthedocs.io/)
 
-## MRD 데이터 흐름
+## MRD data flow (MRD 데이터 흐름)
 
 | 단계 | 생물학 | 계산 | MRD-EDGE | Fragmentia-AI |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@
 
 - **주의**: 모든 MRD 방법이 이 단계를 다 거치지는 않는다. 특히 5단계는 Fragmentia처럼 통째로 빠질 수 있다. (처음 나온 곳: Day 1, 질답)
 
-## 표적 패널과 WGS
+## Targeted panel vs WGS (표적 패널과 WGS)
 
 - **한 줄**: 정해진 위치만 수천~수만 번 읽는 방식(표적 패널)과 유전체 전체를 수십 번 읽는 방식(WGS). 그 사이에 유전체 전체를 0.1x 수준으로 아주 얇게 읽는 ULP-WGS도 있다.
 - **핵심 함정**: 표적 패널은 아무리 깊게 읽어도, 채혈한 혈액 안에 그 위치의 암 조각이 없으면 볼 수 없다. 깊이가 아니라 표본 수가 한계다.
