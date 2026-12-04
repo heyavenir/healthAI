@@ -28,6 +28,23 @@ ML 엔지니어를 위한 유전체 기초입니다. 목표는 교과서를 떼�
 - 09는 결과 그림을 비판적으로 읽기 위한 것입니다. 이미 아는 ML 지표와 다른 부분(고정 특이도, 생존 분석)만 봅니다.
 - 08은 ML 경험이 있으니 가장 짧을 겁니다. 도메인 특이점(왜 BPE인지, 조각을 instance로 보는 이유)만 정리합니다.
 
+## 주제별 자료
+
+시작점 하나(★)를 먼저 보고, 부족하면 나머지를 봅니다. 전체 목록은 [onboarding/resources.md](../onboarding/resources.md).
+
+| # | 주제 | 자료 |
+|---|---|---|
+| 00 | 큰 그림 | ★ [NCI: MRD 정의](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/minimal-residual-disease) · *암: 만병의 황제의 역사* · 두 논문의 Introduction |
+| 01 | DNA와 유전체 | ★ [Khan Academy Biology](https://www.khanacademy.org/science/biology) · [NHGRI Talking Glossary](https://www.genome.gov/genetics-glossary) · [Rosalind](https://rosalind.info/) |
+| 02 | cfDNA 생물학 | ★ [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/) · [Khan Academy: DNA와 염색질](https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/regulation-of-gene-expression-and-cell-specialization/v/dna-and-chromatin-regulation) |
+| 03 | 시퀀싱과 데이터 포맷 | ★ [Illumina NGS Tutorials](https://www.illumina.com/science/technology/next-generation-sequencing/beginners/tutorials.html) · [SBS 영상](https://www.illumina.com/company/video-hub/fCd6B5HRaZ8.html) · [SAM 명세](https://github.com/samtools/hts-specs) · [pysam](https://pysam.readthedocs.io/) · [Coursera Genomic Data Science](https://www.coursera.org/specializations/genomic-data-science) |
+| 04 | 변이와 VAF | ★ [GDC DNA-Seq 파이프라인](https://docs.gdc.cancer.gov/Data/Bioinformatics_Pipelines/DNA_Seq_Variant_Calling_Pipeline) · [GATK Mutect2](https://gatk.broadinstitute.org/hc/en-us/articles/360035894731-Mutect2) · [Zviran 2020 (PMC8108131)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8108131/) |
+| 05 | 시퀀싱 오류와 노이즈 제거 | ★ [Zviran 2020 (PMC8108131)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8108131/) · [COSMIC 변이 시그니처](https://cancer.sanger.ac.uk/signatures/) · [Illumina SBS 영상](https://www.illumina.com/company/video-hub/fCd6B5HRaZ8.html) |
+| 06 | CNV와 이수성 | ★ [ichorCNA](https://github.com/broadinstitute/ichorCNA) · [NHGRI Glossary: copy number variation](https://www.genome.gov/genetics-glossary) |
+| 07 | Fragmentomics | ★ [Fragmentomics 리뷰 (PubMed 41043439)](https://pubmed.ncbi.nlm.nih.gov/41043439/) · [DELFI (PubMed 31142840)](https://pubmed.ncbi.nlm.nih.gov/31142840/) · [Snyder 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/) |
+| 08 | DNA 언어 모델과 MIL | ★ [DNABERT-2 (arXiv)](https://arxiv.org/abs/2306.15006) · [GitHub](https://github.com/MAGICS-LAB/DNABERT_2) · [cfDNA AI/ML 리뷰 (Genome Research)](https://genome.cshlp.org/content/35/1/1.full) |
+| 09 | 임상 평가 지표 | ★ [Kaplan-Meier 가이드 (PMC3932959)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3932959/) · [NCI: 무재발 생존](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/relapse-free-survival) |
+
 ## 주제별 완료 기준
 
 각 주제를 끝냈다고 보려면:
