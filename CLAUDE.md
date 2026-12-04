@@ -25,6 +25,7 @@ ML/AI가 어떻게 쓰였는지가 중심축이고, 유전체 배경지식은 �
    - 그림이 있으면 "그림" 칸에 웹 링크를 넣는다 (NHGRI, Wikimedia Commons, 논문 전문 페이지의 Figure). 저장소 PDF 링크는 보조로만 쓴다.
    - 새 용어는 `glossary.md`의 알맞은 표에 한 줄로 추가한다 (정의, ML 비유, 처음 나온 곳).
    - 주제 번호는 `genomics-101/README.md`의 00~09를 따른다. 맞는 주제가 없으면 새 번호를 제안한다.
+   - `00-big-picture.md`는 지도다. 개념 본문은 01~09 주제 파일에 두고, 00에는 흐름과 링크만 둔다. 한 개념의 본문은 한 곳에만 둔다.
 5. **비교표**: `papers/comparison.md`에서 그날 비교 축 행을 채운다.
 6. **퀴즈와 기록**: 오늘 내용으로 퀴즈 3문항(ML 관점 1개 이상)을 만들고, `log/YYYY-MM-DD.md`에 `log/README.md` 형식으로 기록한다. 생물학자에게 물을 질문은 `onboarding/questions.md`에 추가한다.
 7. **진행 상황**: `onboarding/plan.md`의 진행 표를 갱신한다.
