@@ -54,6 +54,11 @@
 | Fragment (조각) | cfDNA 분자 하나. 보통 약 167 bp | 시퀀스 하나, MIL의 instance | 두 논문 |
 | Fragmentomics (조각체학) | 조각의 길이, 끝 서열, 위치 패턴을 분석하는 분야 | 내용 대신 메타데이터로 하는 feature engineering | 두 논문 |
 | Tumor fraction, TF (종양 분율) | cfDNA 중 ctDNA의 비율 | 양성 클래스 비율 | MRD-EDGE |
+| Fragmentome (조각체) | 한 샘플의 조각 길이·끝 서열·위치 패턴 전체 | 메타데이터 분포 | Day 2, Fragmentia-AI Introduction |
+| End motif (끝 서열) | 조각 양 끝 몇 염기의 서열. 잘린 방식의 흔적 | 경계 토큰 | Day 2, Fragmentia-AI Introduction |
+| Fragment length entropy (조각 길이 엔트로피) | 구간 안 조각 길이 분포의 퍼짐. ctDNA가 섞이면 높아짐 | 분산 피처 | Day 2, MRD-EDGE Fig 2d |
+| GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
+| DNA methylation (DNA 메틸화) | 염기에 붙는 화학 표지. 조직마다 패턴이 다름. 일반 WGS로는 안 읽힘 | | Day 2, Fragmentia-AI Introduction |
 
 ## 변이와 신호
 
@@ -62,6 +67,9 @@
 | SNV, single nucleotide variant (단일 염기 변이) | 한 글자가 바뀐 변이 | 한 문자 치환 | MRD-EDGE |
 | SNP, single nucleotide polymorphism (단일 염기 다형성) | SNV 중 인구 집단에서 흔한 생식세포 차이. 암에 새로 생긴 변이는 SNP라 부르지 않음 | 흔한 값 vs 희귀 이벤트 | Day 1, 질답 |
 | CNV, copy number variant (복제수 변이) | 유전체 구간의 복제 수가 늘거나 줄어든 변이 | 구간별 카운트 이상치 | MRD-EDGE |
+| Aneuploidy (이수성) | 염색체나 큰 구간의 복제 수가 비정상인 상태. 암에 흔함 | 넓은 구간 카운트의 기대값 이동 | Day 2, MRD-EDGE Abstract |
+| Copy-neutral LOH, cnLOH (복제수 중립 이형접합성 소실) | 복제 수는 2개 그대로인데 한쪽 판만 두 벌 남은 상태. depth로는 안 보이고 BAF로만 보임 | 카운트는 같고 비율만 바뀐 경우 | Day 2, MRD-EDGE Fig 2c |
+| CHIP, clonal hematopoiesis (클론성 조혈) | 나이 들며 혈액세포에 생긴 체세포 변이. 혈장에서 종양 변이로 오인될 수 있음 | 진짜처럼 보이는 오양성 소스 | Day 2, 배경 |
 | VAF, variant allele frequency (변이 대립유전자 빈도) | 한 위치의 리드 중 변이를 가진 리드 비율 | 위치별 양성 비율 | 두 논문 |
 | B-allele frequency, BAF (B 대립유전자 빈도) | 이형접합 위치에서 한쪽 대립유전자의 비율 | 두 클래스의 균형 지표 | MRD-EDGE |
 | Trinucleotide context (삼염기 문맥) | 변이 앞뒤 한 글자를 포함한 3글자 문맥 | 주변 토큰 문맥 피처 | MRD-EDGE |

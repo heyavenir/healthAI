@@ -40,3 +40,11 @@
 - **조금 더**: tumor-naive 방식이 쓰는 신호는 여러 가지다. 암에서 흔한 변이(공유 driver), DNA 메틸화 패턴, 복제수 변이(CNV), 조각 길이·위치·끝 서열(fragmentomics)이 있다 (→ 06, 07).
 - **논문에서는**: MRD-EDGE는 기본이 tumor-informed이고, 신호 대 잡음이 충분히 커져서 흑색종·폐암에서는 plasma-only도 해 보였다. Fragmentia-AI는 처음부터 변이에 의존하지 않는다. (처음 나온 곳: Day 1, MRD-EDGE Abstract / Fragmentia-AI Fig 1A)
 - **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (PMC 전문의 Figure 1, CC BY-NC-ND 4.0; [저장소 PDF 2쪽](../papers/fragmentia-ai-2026/paper.pdf#page=2))
+
+## Why a variant fragment is strong evidence, and its false positives (변이 조각이 강한 증거인 이유와 가짜 양성)
+
+- **한 줄**: 환자 종양에서 확인한 변이와 같은 염기를 가진 조각은, 정상 세포에서 나오기 어렵다. 그래서 조각 하나만으로도 강한 증거다. 단, 같은 염기가 다른 이유로도 나올 수 있다.
+- **ML 비유**: 거의 결정적인 피처지만 오양성의 출처가 여러 개다. 판정기는 "이 변이 조각이 진짜인가"를 가르는 precision 문제가 된다.
+- **조금 더**: 변이처럼 보이는 조각의 출처는 넷이다. (1) 진짜 종양 변이(신호). (2) 시퀀싱·PCR 오류: 가장 많다 (→ 05). (3) 생식세포 변이: 정상 조직 시퀀싱으로 걸러 낸다. (4) CHIP, clonal hematopoiesis (클론성 조혈): 나이 들며 혈액세포에 생긴 체세포 변이. cfDNA 대부분이 혈액세포에서 오므로 혈장에서 진짜 변이처럼 보인다 [배경].
+- **주의**: 변이 조각은 "변이 위치를 덮은 ctDNA 조각"에서만 나온다. 위치 하나를 덮는 조각 수는 대략 깊이(30x면 약 30개)이고, 그중 ctDNA는 TF 비율이다. 그래서 변이 위치를 수천 곳으로 넓혀야 한다.
+- **논문에서는**: [논문] MRD-EDGE 품질 필터는 cfDNA 인공물의 약 90%를 제거한다 (Results 1소절). plasma-only 분석에서는 혈장 WGS 하나에 변이를 담은 조각이 약 10⁸개다 (Results "Plasma-only"). 대부분이 오류다 [해석]. (처음 나온 곳: Day 2, MRD-EDGE Results)

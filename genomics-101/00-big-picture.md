@@ -17,6 +17,7 @@
 | Tumor fraction, TF (종양 분율) | 양성 비율. 문제의 난이도 | [02](02-cfdna-biology.md) |
 | Targeted panel vs WGS (표적 패널과 WGS) | 데이터를 어떻게 얻나 | [03](03-sequencing-formats.md) |
 | Tumor-informed vs plasma-only (종양 정보 기반 vs 혈장 단독) | 사전 정보를 쓰나 | [04](04-variants-vaf.md) |
+| Signal sources in cfDNA (cfDNA 속 암 신호의 종류) | 변이·복제 수·메틸화·조각 모양 중 무엇을 보나 | [02](02-cfdna-biology.md#signal-sources-in-cfdna-cfdna-속-암-신호의-종류), [06](06-cnv-aneuploidy.md), [07](07-fragmentomics.md) |
 
 ## 두 논문의 선택
 
