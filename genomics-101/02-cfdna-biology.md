@@ -39,7 +39,7 @@
 - **한 줄**: DNA는 히스톤 단백질 덩어리에 약 147 bp씩 감겨 있다(뉴클레오솜). 그 사이 연결 부분(linker)은 효소에 잘리기 쉽다. 그래서 감긴 부분 + 짧은 linker인 약 167 bp 조각이 가장 많다.
 - **ML 비유**: 길이 분포가 구조적 사전 분포를 가진다. 피크가 하나 뚜렷하고 약 10 bp 주기의 잔물결이 있는 히스토그램이다.
 - **주의**: 167 bp는 최빈값이지 모든 조각의 길이가 아니다. 더 짧은 조각(100~150 bp)과 두 뉴클레오솜 길이(약 330 bp) 조각도 있다. 종양 유래 조각은 평균적으로 더 짧은 쪽으로 치우친다는 보고가 많다.
-- **논문에서는**: [논문] MRD-EDGE는 조각 길이 40~240 bp를 쓰고 길이를 피처로 넣는다. Fragmentia-AI는 attention이 높은 상위 조각이 더 짧다고 보고한다 (학습셋 154.53 vs 166.15 bp, Figure S9A). (처음 나온 곳: Day 1, 질답)
+- **논문에서는**: [논문] MRD-EDGE는 조각 길이 40~240 bp를 쓰고 길이를 피처로 넣는다. Fragmentia-AI는 모델 점수 상위 1% 조각이 더 짧다고 보고한다 (학습셋 154.53 vs 166.15 bp, Fig 6A; 테스트셋 154.73 vs 166.17 bp, Figure S9A). Discussion은 그 이유로 종양 염색질의 뉴클레오솜 배치와 DNA 감김 차이를 가설로 든다. (처음 나온 곳: Day 1, 질답)
 - **그림**: [NHGRI: Nucleosome](https://www.genome.gov/genetics-glossary/Nucleosome) · [Wikimedia: Basic units of chromatin structure](https://commons.wikimedia.org/wiki/File:Basic_units_of_chromatin_structure.svg) · Snyder 2016의 조각 길이 분포 그림
 - **더 보기**: 07 fragmentomics
 
@@ -49,3 +49,19 @@
 - **ML 비유**: 긴 문자열에서 길이 약 167인 부분 문자열을 무작위에 가깝게 대량 샘플링한 것. 각 샘플이 어디서 왔는지는 정렬로 복원한다 (→ 03).
 - **주의**: 위치가 완전히 무작위는 아니다. 뉴클레오솜이 자주 놓이는 자리는 보호되고, 열린 염색질 자리는 잘 잘린다. 그래서 조각의 시작·끝 위치와 끝 서열(end motif)에 기원 조직의 흔적이 남는다. 또 시작과 끝이 정확히 같은 조각 두 개는 PCR로 복제된 중복(duplicate)일 수 있다 (→ 03, UMI).
 - **논문에서는**: [논문] Fragmentia-AI는 조각 좌표를 ±6 bp 넓혀 참조 서열을 잘라 입력으로 쓴다. 조각의 위치·길이·끝이 곧 신호다. (처음 나온 곳: Day 1, 질답)
+
+## Signal sources in cfDNA (cfDNA 속 암 신호의 종류)
+
+- **한 줄**: 혈장 cfDNA에서 암을 알아보는 단서는 크게 넷이다. 내용(체세포 변이), 양(구간별 복제 수, CNV), 화학 표지(메틸화), 모양(조각 길이·끝 서열·위치, fragmentomics).
+- **ML 비유**: 레코드의 값(변이)을 볼지, 구간별 레코드 수(CNV)를 볼지, 레코드의 메타데이터(모양)를 볼지의 선택이다. 무엇을 고르느냐에 따라 양성 instance의 정의와 개수가 바뀐다.
+- **조금 더**: 변이는 조각 하나로도 강한 증거지만 변이 위치를 덮은 조각에만 있다. 모양은 모든 조각에 있지만 조각 하나의 증거력은 약하다. CNV와 메틸화는 그 중간이다. 여러 조각을 구간 단위로 모아야 보인다(CNV), 또는 특정 위치에서만 읽힌다(메틸화).
+- **논문에서는**: [논문] MRD-EDGE는 SNV(변이)와 CNV(read depth, BAF, 조각 길이 엔트로피)를 쓴다. Fragmentia-AI Introduction은 기존 MRD 검사가 체세포 변이나 메틸화를 깊게 읽는다고 쓰고, 대안으로 fragmentome을 쓴다. (처음 나온 곳: Day 2, MRD-EDGE Introduction·Fig 2 / Fragmentia-AI Introduction 2문단, Fig 1A)
+- **그림**: [Fragmentia-AI Fig 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/) (변이 의존 vs 비의존) · [MRD-EDGE Fig 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/) (CNV 피처 세 가지)
+- **더 보기**: 06 CNV, 07 fragmentomics
+
+## DNA methylation (DNA 메틸화)
+
+- **한 줄**: DNA 염기(주로 CG의 C)에 붙는 화학 표지. 서열은 그대로인데 유전자가 켜지고 꺼지는 것과 관련된다. 조직마다 패턴이 달라 cfDNA의 기원 조직과 암을 알려 주는 단서가 된다.
+- **주의**: 일반 WGS로는 메틸화를 읽지 못한다. bisulfite 처리 같은 별도 실험이 필요하다. 두 논문 모두 메틸화는 쓰지 않는다.
+- **논문에서는**: [논문] Fragmentia-AI Introduction: 현재 MRD 검사는 "somatic mutations or methylation signatures"를 깊은 표적 시퀀싱으로 찾는다. (처음 나온 곳: Day 2, Fragmentia-AI Introduction 2문단)
+- **그림**: [NHGRI: Methylation](https://www.genome.gov/genetics-glossary/Methylation)

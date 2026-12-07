@@ -17,8 +17,8 @@ ML 엔지니어를 위한 유전체 기초입니다. 목표는 교과서를 떼�
 | 03 | Sequencing and data formats (시퀀싱과 데이터 포맷) | MRD-EDGE의 WGS 파이프라인, Fragmentia의 입력 | NGS, read, paired-end, FASTQ→BAM, 정렬(BWA), depth (read depth 43회), 중복(duplicate), UMI (14회) | 노이즈 있는 샘플링 센서, ETL | [Day 1 시작](03-sequencing-formats.md) |
 | 04 | Variants and VAF (변이와 VAF) | MRD-EDGE의 tumor-informed 설계 (59회) | germline vs somatic, SNV, VAF (38회), tumor fraction, CHIP, 변이 호출(GATK/Mutect) | 라벨 생성 파이프라인 | [Day 1 시작](04-variants-vaf.md) |
 | 05 | Sequencing error and denoising (시퀀싱 오류와 노이즈 제거) | MRD-EDGE_SNV의 핵심 (신호 대 잡음비 약 300배) | base quality, 오류 유형, trinucleotide context, 복제 시점, 염색질, panel of normals | 라벨 노이즈, 희귀 양성 탐지, 사전 확률 피처 | 예정 |
-| 06 | CNV and aneuploidy (복제수 변이와 이수성) | MRD-EDGE_CNV (aneuploidy 21회, copy number 21회) | CNV, aneuploidy, read depth, B-allele frequency, ichorCNA | 구간별 카운트 이상치 탐지 | 예정 |
-| 07 | Fragmentomics (조각체학) | 두 논문 공통 (fragment length 42회), Fragmentia의 근거 | 조각 길이 분포, 짧은 종양 조각, 말단 서열(end motif), GC 편향, 뉴클레오솜 위치 | 메타데이터 feature engineering | 예정 |
+| 06 | CNV and aneuploidy (복제수 변이와 이수성) | MRD-EDGE_CNV (aneuploidy 21회, copy number 21회) | CNV, aneuploidy, read depth, B-allele frequency, ichorCNA | 구간별 카운트 이상치 탐지 | [Day 2 시작](06-cnv-aneuploidy.md) |
+| 07 | Fragmentomics (조각체학) | 두 논문 공통 (fragment length 42회), Fragmentia의 근거 | 조각 길이 분포, 짧은 종양 조각, 말단 서열(end motif), GC 편향, 뉴클레오솜 위치 | 메타데이터 feature engineering | [Day 2 시작](07-fragmentomics.md) |
 | 08 | DNA language models and MIL (DNA 언어 모델과 MIL) | Fragmentia-AI의 모델 구조 | BPE 토큰화, DNABERT-2, CLS, attention MIL, LoRA | (ML 쪽이라 빠르게) 도메인 특이점만 | [Day 1 시작 (MIL)](08-dna-lm-mil.md) |
 | 09 | Clinical context and metrics (임상 맥락과 평가 지표) | 두 논문의 결과 그림 전부 | 민감도/특이도 (AUC 34회씩), 고정 특이도에서의 민감도, lead time, Kaplan-Meier, hazard ratio, 재발 | 평가 지표, 생존 분석 | [Day 1 시작](09-clinical.md) |
 
