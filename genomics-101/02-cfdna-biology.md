@@ -65,3 +65,12 @@
 - **주의**: 일반 WGS로는 메틸화를 읽지 못한다. bisulfite 처리 같은 별도 실험이 필요하다. 두 논문 모두 메틸화는 쓰지 않는다.
 - **논문에서는**: [논문] Fragmentia-AI Introduction: 현재 MRD 검사는 "somatic mutations or methylation signatures"를 깊은 표적 시퀀싱으로 찾는다. (처음 나온 곳: Day 2, Fragmentia-AI Introduction 2문단)
 - **그림**: [NHGRI: Methylation](https://www.genome.gov/genetics-glossary/Methylation)
+
+## Why tumor fragments are shorter (종양 조각은 왜 더 짧은가)
+
+- **한 줄**: 종양 유래 cfDNA는 정상 cfDNA(약 167 bp)보다 평균적으로 짧은 쪽에 몰린다. 뉴클레오솜에 감긴 방식과 잘리는 방식이 다르기 때문으로 본다.
+- **ML 비유**: 길이는 클래스별 분포가 겹치는 약한 피처다. 평균이 10 bp쯤 다르지만 표준편차가 20 bp 넘게 크다. 조각 하나로는 거의 못 가르고, 많이 모아야 분포 차이가 드러난다.
+- **주의**: "짧으면 암"이 아니다. 정상 조각도 짧은 것이 많고, 종양 조각도 167 bp짜리가 많다. 짧은 조각만 골라 쓰면 ctDNA 비율이 조금 올라가는(enrichment) 정도다.
+- **논문에서는**: [논문] Fragmentia-AI 모델 점수 상위 1% 조각 154.53 ± 22.15 bp vs 무작위 166.15 ± 25.25 bp (학습셋, Fig 6A). Discussion은 원인으로 "differences in nucleosome positioning and DNA helix wrapping in tumor chromatin"을 든다. [논문] MRD-EDGE는 조각 길이를 SNV 조각의 피처로, 구간별 길이 엔트로피를 CNV 피처로 쓴다 ("ctDNA is associated with more heterogenous fragment lengths than normal cfDNA", Fig 2d). (처음 나온 곳: Day 2, Fragmentia-AI Fig 6A·Discussion / MRD-EDGE Fig 2d)
+- **그림**: [Fragmentia-AI Fig 6A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/)
+- **더 보기**: [Underhill 2016, PLoS Genet "Fragment Length of Circulating Tumor DNA"](https://doi.org/10.1371/journal.pgen.1006162) (Fragmentia 참고문헌 34)
