@@ -16,6 +16,7 @@
 - **한 줄**: cfDNA 조각 양 끝 몇 염기(보통 4개)의 서열. DNA를 자른 효소와 잘린 자리의 흔적이 남는다.
 - **조금 더**: 정상 조각과 종양 조각은 자주 나오는 끝 서열의 비율이 다르다는 보고가 있다. 끝 서열을 보려면 조각의 정확한 시작·끝 좌표가 필요하다 (paired-end로 복원, → 03).
 - **논문에서는**: [논문] Fragmentia-AI는 5′ 끝 토큰(0–3)에 attention이 몰리고, 암 샘플에서 3′ 끝 쪽 attention이 약 20 토큰에 걸쳐 퍼진다고 보고한다 (Fig 6C–D). 상위 조각의 끝 서열 motif도 제시한다 (Fig 6G). Introduction은 끝 서열 기반 LLM 분석(AUC 0.886–0.912)을 선행 연구로 든다. (처음 나온 곳: Day 2, Fragmentia-AI Introduction 3문단)
+- **Breakpoint motif와 ±6 bp (Day 2 질답)**: 끝 서열(end motif)은 조각 안쪽 몇 글자만 본다. 그런데 효소가 DNA를 자를 때는 자른 자리 양쪽 서열을 함께 본다. 자른 자리 바깥 글자는 이 조각에 없고 옆 조각(대부분 분해되어 사라짐)에 있다. 자른 자리 안팎을 함께 본 서열을 breakpoint motif라 한다. [논문] Fragmentia-AI Methods "Sample processing for modeling": 조각 시작 좌표 앞 6 bp, 끝 좌표 뒤 6 bp를 늘려 참조에서 서열을 가져온다. 목적은 (1) 효소 절단 특이성을 보여 주는 "break point motifs"를 잡고, (2) self-attention이 조각 끝과 바깥 문맥의 상호작용을 배우게 하는 것이다. 같은 연구진의 선행 연구(Guo 2022, EBioMedicine, 참고문헌 39)가 breakpoint motif로 1기 폐선암을 검출했다. 왜 6 bp인지는 논문에 없다 (확인 필요). [해석] 바깥 글자는 리드에 없으니, 참조 서열을 쓰기 때문에 가능한 설계다.
 - **그림**: [Fragmentia-AI Fig 6C–G](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/)
 
 ## Fragment length heterogeneity (조각 길이 이질성, 엔트로피)
