@@ -9,6 +9,8 @@
 | DNA | A, C, G, T 네 글자로 된 이중 나선 분자. 유전 정보를 담음 | 4글자 알파벳 문자열 | 기본 |
 | Base pair, bp (염기쌍) | DNA 길이 단위. 사람 유전체는 약 30억 bp | 문자 수 | 기본 |
 | Reference genome, hg38 (참조 유전체) | 표준으로 쓰는 사람 유전체 서열 | 기준 스키마, diff의 기준 버전 | 기본 |
+| Reference sequence vs read sequence (참조 서열 vs 읽은 서열) | 조각 좌표로 참조에서 잘라 온 서열 vs 시퀀서가 실제로 읽은 서열. 차이가 변이·오류 | 기준값 조회 vs 관측값 | Day 2 질답, Fragmentia-AI Methods |
+| Gene vs genome (유전자 vs 유전체) | 유전자는 기능 단위 구간(약 2만 개), 유전체는 30억 bp 전체 | | Day 2 질답 |
 | Chromosome (염색체) | 유전체를 나눠 담은 큰 덩어리. 사람은 23쌍 | 샤드 | 기본 |
 | Nucleus (세포핵) | 세포 안에서 DNA 대부분을 보관하는 공간 | 스토리지 | Day 1, 질답 |
 | Homologous chromosomes (상동염색체) | 같은 번호의 염색체 두 개. 하나는 엄마, 하나는 아빠 유래 | 같은 스키마의 테이블 두 벌 | Day 1, 질답 |
@@ -58,6 +60,7 @@
 | End motif (끝 서열) | 조각 양 끝 몇 염기의 서열. 잘린 방식의 흔적 | 경계 토큰 | Day 2, Fragmentia-AI Introduction |
 | Fragment length entropy (조각 길이 엔트로피) | 구간 안 조각 길이 분포의 퍼짐. ctDNA가 섞이면 높아짐 | 분산 피처 | Day 2, MRD-EDGE Fig 2d |
 | GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
+| ctDNA enrichment, digital (디지털 ctDNA 농축) | 모델 점수로 ctDNA일 가능성이 높은 조각만 골라내는 것 | MIL instance retrieval | Day 2 질답, Fragmentia-AI Methods |
 | DNA methylation (DNA 메틸화) | 염기에 붙는 화학 표지. 조직마다 패턴이 다름. 일반 WGS로는 안 읽힘 | | Day 2, Fragmentia-AI Introduction |
 
 ## 변이와 신호
@@ -84,6 +87,7 @@
 | Tumor-informed (종양 정보 기반) | 환자의 종양 조직을 먼저 시퀀싱해 찾은 변이를 혈액에서 추적 | 환자별 prior가 있는 탐지 | MRD-EDGE |
 | Tumor-naive / plasma-only (혈장 단독) | 종양 조직 없이 혈액만으로 판단 | prior 없는 일반 분류기 | 두 논문 |
 | Sensitivity / specificity (민감도 / 특이도) | 진짜 환자를 맞히는 비율 / 정상인을 맞히는 비율 | recall / TNR | 두 논문 |
+| Threshold at fixed specificity (고정 특이도 임계값) | 대조군에서 특이도가 95% 등이 되도록 연속 점수를 자르는 기준 | operating point | Day 1, 두 논문 |
 | Error suppression (오류 억제) | 시퀀싱 오류의 특징을 배워 가짜 변이를 걸러냄 | 노이즈 클래스 모델링, precision 올리기 | Day 1, MRD-EDGE Intro |
 | Signal enrichment (신호 강화) | 진짜 ctDNA 변이의 특징까지 배워 신호를 키움 | 양성 클래스 모델링, 판별 피처 추가 | Day 1, MRD-EDGE Intro |
 | MRDetect | MRD-EDGE의 전작. 혈장 WGS 변이 합산 + SVM 오류 억제 | 이전 버전 베이스라인 | Day 1, MRD-EDGE Intro |

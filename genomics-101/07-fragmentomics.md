@@ -30,3 +30,13 @@
 - **주의**: GC는 생물학 신호이면서 실험 배치 효과이기도 하다. GC가 다르다는 결과는 두 해석을 다 의심해야 한다.
 - **논문에서는**: [논문] Fragmentia-AI 상위 1% 조각은 GC 함량이 더 낮다 (Fig 6B). (처음 나온 곳: Day 2, Fragmentia-AI Fig 6B)
 - **그림**: [Fragmentia-AI Fig 6B](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/)
+
+## Model-based ctDNA enrichment (모델 점수로 ctDNA 후보 조각 고르기)
+
+- **한 줄**: 조각 라벨이 없는 MIL 모델에서도 조각마다 점수를 매겨 "ctDNA일 가능성이 높은 조각"을 골라낼 수 있다. Fragmentia는 이렇게 고른 상위 1% 조각을 무작위 조각과 비교해 모델이 무엇을 배웠는지 확인한다.
+- **ML 비유**: attention MIL의 instance retrieval. 병리 슬라이드 MIL에서 attention 상위 패치를 꺼내 보는 것과 같다. 정답 라벨로 검증한 것이 아니라 사후 해석이다.
+- **조금 더**: 고르는 법 [논문 Methods "ctDNA enrichment"]. 조각 하나를 DNABERT-2로 768차원 벡터로 만든 뒤 두 점수를 본다. (1) attention pooling 점수: 환자 판정에서 이 조각을 얼마나 무겁게 보나. (2) 그 벡터 하나만 MLP에 넣은 점수: 이 조각 혼자 얼마나 암 같아 보이나. attention 상위 10% 중 MLP 상위 10%를 고르면 전체의 상위 1%가 된다.
+- **주의**: 고른 조각이 진짜 ctDNA인지는 확인할 수 없다 (조각 정답이 없다). 길이 차이는 평균 약 12 bp인데 표준편차가 약 22–25 bp라 분포가 크게 겹친다. "짧으면 암"이 아니라 "모델이 고른 무리가 평균적으로 짧다"는 뜻이다. 모델에 길이를 직접 넣지 않았는데 알려진 ctDNA 특징(짧은 길이)을 찾아냈다는 점이 이 결과의 의미다.
+- **논문에서는**: [논문] 상위 1% 154.53 ± 22.15 bp vs 무작위 1% 166.15 ± 25.25 bp (학습셋 치료 전 암 샘플, Fig 6A), 테스트셋 154.73 vs 166.17 bp (Figure S9A). GC도 더 낮다 (Fig 6B). 끝 서열 motif 분석도 이 상위 1%를 양성 집합으로 쓴다 (Fig 6G). Discussion은 이를 "digital enrichment" 단계로 보고, 후속 연구에서 기원 조직 추정에 쓰겠다고 한다. (처음 나온 곳: Day 2 질답, Fragmentia-AI Results "Model interpretability", Methods "ctDNA enrichment")
+- **그림**: [Fragmentia-AI Fig 6A–B](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/)
+

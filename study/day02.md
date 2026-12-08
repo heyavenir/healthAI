@@ -50,7 +50,7 @@
 **기존 방법의 한계** [논문 Intro]. DELFI, Griffin, FRAGMA, FDI 같은 방법은 WGS가 필요하고, 미리 정한 피처를 구간별로 요약한다. Fragmentia는 조각 하나하나를 언어 모델에 넣어 피처를 스스로 배운다.
 
 **모델이 실제로 본 것** [논문 Fig 6]. 사후 분석으로 확인했다.
-- 점수 상위 1% 조각은 더 짧다: 154.53 ± 22.15 bp vs 무작위 166.15 ± 25.25 bp (Fig 6A). → [02 Why tumor fragments are shorter](../genomics-101/02-cfdna-biology.md#why-tumor-fragments-are-shorter-종양-조각은-왜-더-짧은가)
+- 점수 상위 1% 조각은 더 짧다: 154.53 ± 22.15 bp vs 무작위 166.15 ± 25.25 bp (Fig 6A). 상위 1%는 attention 점수 상위 10% 중 조각 단독 MLP 점수 상위 10%로 고른 "ctDNA일 가능성이 높은 조각"이다 (Methods "ctDNA enrichment"). → [07 Model-based ctDNA enrichment](../genomics-101/07-fragmentomics.md#model-based-ctdna-enrichment-모델-점수로-ctdna-후보-조각-고르기) → [02 Why tumor fragments are shorter](../genomics-101/02-cfdna-biology.md#why-tumor-fragments-are-shorter-종양-조각은-왜-더-짧은가)
 - GC가 낮다 (Fig 6B). → [07 GC content](../genomics-101/07-fragmentomics.md#gc-content-gc-함량)
 - attention이 조각 끝에 몰린다. 5′ 끝 토큰 0–3에 집중하고, 암 샘플은 3′ 쪽이 약 20 토큰에 걸쳐 퍼진다 (Fig 6C–D). 끝 서열 motif도 제시한다 (Fig 6G). → [07 End motif](../genomics-101/07-fragmentomics.md#end-motif-끝-서열)
 
