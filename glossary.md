@@ -87,6 +87,7 @@
 | Tumor-informed (종양 정보 기반) | 환자의 종양 조직을 먼저 시퀀싱해 찾은 변이를 혈액에서 추적 | 환자별 prior가 있는 탐지 | MRD-EDGE |
 | Tumor-naive / plasma-only (혈장 단독) | 종양 조직 없이 혈액만으로 판단 | prior 없는 일반 분류기 | 두 논문 |
 | Sensitivity / specificity (민감도 / 특이도) | 진짜 환자를 맞히는 비율 / 정상인을 맞히는 비율 | recall / TNR | 두 논문 |
+| Threshold at fixed specificity (고정 특이도 임계값) | 대조군에서 특이도가 95% 등이 되도록 연속 점수를 자르는 기준 | operating point | Day 1, 두 논문 |
 | Error suppression (오류 억제) | 시퀀싱 오류의 특징을 배워 가짜 변이를 걸러냄 | 노이즈 클래스 모델링, precision 올리기 | Day 1, MRD-EDGE Intro |
 | Signal enrichment (신호 강화) | 진짜 ctDNA 변이의 특징까지 배워 신호를 키움 | 양성 클래스 모델링, 판별 피처 추가 | Day 1, MRD-EDGE Intro |
 | MRDetect | MRD-EDGE의 전작. 혈장 WGS 변이 합산 + SVM 오류 억제 | 이전 버전 베이스라인 | Day 1, MRD-EDGE Intro |
