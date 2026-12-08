@@ -58,6 +58,7 @@
 | End motif (끝 서열) | 조각 양 끝 몇 염기의 서열. 잘린 방식의 흔적 | 경계 토큰 | Day 2, Fragmentia-AI Introduction |
 | Fragment length entropy (조각 길이 엔트로피) | 구간 안 조각 길이 분포의 퍼짐. ctDNA가 섞이면 높아짐 | 분산 피처 | Day 2, MRD-EDGE Fig 2d |
 | GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
+| ctDNA enrichment, digital (디지털 ctDNA 농축) | 모델 점수로 ctDNA일 가능성이 높은 조각만 골라내는 것 | MIL instance retrieval | Day 2 질답, Fragmentia-AI Methods |
 | DNA methylation (DNA 메틸화) | 염기에 붙는 화학 표지. 조직마다 패턴이 다름. 일반 WGS로는 안 읽힘 | | Day 2, Fragmentia-AI Introduction |
 
 ## 변이와 신호
