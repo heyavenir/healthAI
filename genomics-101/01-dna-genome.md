@@ -57,3 +57,12 @@
 - **주의**: 참조 유전체는 실제 한 사람의 유전체가 아니라, 여러 사람에게서 모은 대표 서열이다. 그래서 내 정상 DNA도 참조와 수백만 곳이 다르다. 참조와 다르다고 해서 다 암 변이는 아니다.
 - **논문에서는**: [논문] MRD-EDGE는 GRCh38(hg38), Fragmentia-AI는 GRCh37에 정렬한다 (각 Methods). 두 결과를 직접 비교하려면 좌표 변환이 필요하다. (처음 나온 곳: Day 1, 질답)
 - **더 보기**: 포맷은 FASTA (→ 03)
+
+## Reference sequence vs read sequence (참조 서열 vs 실제로 읽은 서열)
+
+- **한 줄**: 조각 하나에 대해 서열이 두 가지 있다. 시퀀서가 실제로 읽은 서열(read)과, 그 조각이 정렬된 좌표를 참조 유전체에서 잘라 온 서열(reference)이다. 둘은 대부분 같고, 다른 곳이 변이(또는 오류)다.
+- **ML 비유**: 관측값 vs 좌표로 조회한 기준값. 참조 서열만 쓰면 입력은 "이 조각이 어디서 시작해 어디서 끝났나"(위치·길이·끝 서열)만 담고, 조각 고유의 내용(변이·오류)은 빠진다.
+- **조금 더**: 유전자(gene)와 유전체(genome)는 다르다. 유전체는 30억 bp 전체이고, 유전자는 그중 단백질 등을 만드는 일부 구간(약 2만 개)이다. 참조 "유전체"는 전체 한 벌이다. 표적 패널은 그중 일부 유전자 구간만 읽는다.
+- **논문에서는**: [논문] Fragmentia-AI Methods "Sample processing for modeling": MAPQ ≥30 리드로 조각의 시작·끝 좌표를 정하고, 양쪽으로 6 bp씩 늘린 뒤, 그 좌표의 "unmutated cfDNA sequences"를 GRCh37 참조에서 가져온다. ≤250 bp만 쓴다. 그래서 Fragmentia는 변이를 아예 볼 수 없고, 모양만 본다 (Day 6에서 자세히). MRD-EDGE는 반대로 읽은 서열(R1·R2)과 참조를 나란히 넣어 차이를 본다. (처음 나온 곳: Day 2 질답)
+- **그림**: [NHGRI: Reference genome](https://www.genome.gov/genetics-glossary/Reference-Genome)
+
