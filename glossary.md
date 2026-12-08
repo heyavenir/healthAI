@@ -33,7 +33,7 @@
 | Library prep (라이브러리 준비) | 조각 양 끝에 어댑터(와 UMI)를 붙여 시퀀서가 읽게 만드는 과정 | 입력 직렬화, 헤더 붙이기 | Day 1, 질답 |
 | SBS, sequencing by synthesis (합성하며 읽기) | 형광 표지 염기 네 종류를 함께 넣고, 사이클마다 한 글자씩 색으로 읽는 Illumina 방식 | 병렬 OCR | Day 1, 질답 |
 | Paired-end, R1/R2 (양 끝 읽기) | 한 조각을 양 끝에서 한 번씩 읽어 리드 두 개를 얻음 | 같은 샘플의 독립 관측 두 개 | Day 1, 질답 |
-| MAPQ, mapping quality (정렬 신뢰도) | 리드가 그 위치에 맞게 정렬됐을 신뢰도 | 검색 결과의 confidence | Day 1, 질답 |
+| MAPQ, mapping quality (정렬 신뢰도) | 리드 위치가 틀렸을 확률의 −10 log10. 30이면 1/1,000. 0이면 위치를 정할 수 없음 | 검색 결과의 confidence | Day 1, 질답 |
 | FASTA | 서열만 담는 포맷. 참조 유전체에 씀 | 기준 테이블 | Day 1, 질답 |
 | FASTQ | 리드 서열 + 글자별 품질 점수. 시퀀서 출력 | 원시 이벤트 로그 | Day 1, 질답 |
 | VCF | 위치별 변이 목록 | diff 리포트 | Day 1, 질답 |
