@@ -32,7 +32,7 @@
 
 - **한 줄**: 정상 cfDNA는 약 167 bp에 날카롭게 몰리고, ctDNA는 길이가 더 흩어져 있다. 그래서 길이 분포의 엔트로피가 높으면 ctDNA가 섞였다는 신호다.
 - **ML 비유**: 평균이 아니라 분포의 퍼짐(엔트로피)을 피처로 쓰는 것. 평균 차이가 작아도 분산 차이가 신호가 될 수 있다.
-- **논문에서는**: [논문] MRD-EDGE_CNV는 구간별 조각 길이 엔트로피를 쓴다 (AUC 0.73 at TF 5×10⁻⁵, Fig 2d). [논문] Fragmentia-AI는 암 샘플에서 3′ 끝 쪽 attention이 약 20 토큰에 걸쳐 퍼진다고 보고하고, 이를 "fragment length heterogeneity and disorganized cleavage"로 해석한다 (Fig 6C–D). 서로 다른 길로 같은 신호에 닿는다 (Day 11). (처음 나온 곳: Day 2, MRD-EDGE Fig 2d / Fragmentia-AI Fig 6C–D)
+- **논문에서는**: [논문] MRD-EDGE_CNV는 구간별 조각 길이 엔트로피를 쓴다 (AUC 0.73 at TF 5×10⁻⁵, Fig 2d). [논문] Fragmentia-AI는 암 샘플에서 3′ 끝 쪽 attention이 약 20 토큰에 걸쳐 퍼진다고 보고하고, 이를 "fragment length heterogeneity and disorganized cleavage"로 해석한다 (Fig 6C–D). 서로 다른 길로 같은 신호에 닿는다 (Day 11). [해석] Fragmentia는 길이를 숫자 피처로 넣지 않았지만 입력에 길이 정보는 들어 있다. 입력 서열 길이가 조각 길이 + 12 bp(양쪽 6 bp)이므로, 토큰 수와 3′ 끝 토큰의 위치가 길이를 암묵적으로 담는다. 모델은 이걸 스스로 쓰는 법을 배웠고, 사후 분석(Fig 6A, 6C–D)이 그걸 보여 준다. (Day 2 질답) (처음 나온 곳: Day 2, MRD-EDGE Fig 2d / Fragmentia-AI Fig 6C–D)
 
 ## GC content (GC 함량)
 
