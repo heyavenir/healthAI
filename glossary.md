@@ -45,6 +45,8 @@
 | ULP-WGS, ultra-low-pass WGS (초저심도 WGS) | 초저심도 WGS (약 0.1x). 넓고 아주 얕게 읽음 | 전체를 아주 희박하게 샘플링 | Fragmentia-AI |
 | Low-pass WGS (저심도 WGS) | 유전체 전체를 약 0.5~5x로 얕게 읽음 | 전체를 희박하게 샘플링 | Day 2 질답 |
 | WES, whole-exome sequencing (전장 엑솜 시퀀싱) | 단백질을 만드는 부분(유전체의 약 1~2%)만 깊게 읽음 | 일부 컬럼만 전수 | Day 2 질답 |
+| Exome / exon (엑솜 / 엑손) | 유전자 중 단백질 설계도로 남는 부분(엑손)과 그 전체(엑솜). 유전체의 약 1~2% | | Day 2 질답 |
+| BED file (BED 파일) | 표적 구간을 참조 좌표로 적은 목록 (염색체, 시작, 끝) | 쿼리할 키 범위 목록 | Day 2 질답 |
 | CGP, comprehensive genomic profiling (포괄적 유전체 프로파일링) | 수백 개 암 유전자를 담은 큰 표적 패널. 치료 약 선택용 | | Day 2 질답 |
 | PCR duplicate (PCR 중복) | 같은 분자가 PCR로 복사되어 여러 리드로 읽힌 것. 제거 대상 | 재시도로 중복 적재된 레코드 | Day 2 질답 |
 | UMI, unique molecular identifier (분자 바코드) | 복사 전 분자마다 붙이는 무작위 바코드. 중복 판별과 오류 보정에 씀 | 원본 레코드 ID | Day 2 질답 |
@@ -68,6 +70,7 @@
 | GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
 | ctDNA enrichment, digital (디지털 ctDNA 농축) | 모델 점수로 ctDNA일 가능성이 높은 조각만 골라내는 것 | MIL instance retrieval | Day 2 질답, Fragmentia-AI Methods |
 | DNA methylation (DNA 메틸화) | C 위에 붙는 화학 표지(CH₃). 글자는 그대로, 유전자 켜고 끄기에 관여. 조직·암마다 패턴이 다름. 일반 시퀀싱으로는 안 읽힘 | 세포 종류별 feature flag 설정 | Day 2, Fragmentia-AI Introduction |
+| Methylation atlas (메틸화 아틀라스) | 조직별로 어느 CpG 좌표가 메틸화돼 있는지 모은 참조 프로필 | 클래스별 피처 프로필 | Day 2 질답 |
 
 ## 변이와 신호
 
