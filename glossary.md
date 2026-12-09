@@ -33,7 +33,7 @@
 | Library prep (라이브러리 준비) | 조각 양 끝에 어댑터(와 UMI)를 붙여 시퀀서가 읽게 만드는 과정 | 입력 직렬화, 헤더 붙이기 | Day 1, 질답 |
 | SBS, sequencing by synthesis (합성하며 읽기) | 형광 표지 염기 네 종류를 함께 넣고, 사이클마다 한 글자씩 색으로 읽는 Illumina 방식 | 병렬 OCR | Day 1, 질답 |
 | Paired-end, R1/R2 (양 끝 읽기) | 한 조각을 양 끝에서 한 번씩 읽어 리드 두 개를 얻음 | 같은 샘플의 독립 관측 두 개 | Day 1, 질답 |
-| MAPQ, mapping quality (정렬 신뢰도) | 리드가 그 위치에 맞게 정렬됐을 신뢰도 | 검색 결과의 confidence | Day 1, 질답 |
+| MAPQ, mapping quality (정렬 신뢰도) | 리드 위치가 틀렸을 확률의 −10 log10. 30이면 1/1,000. 0이면 위치를 정할 수 없음 | 검색 결과의 confidence | Day 1, 질답 |
 | FASTA | 서열만 담는 포맷. 참조 유전체에 씀 | 기준 테이블 | Day 1, 질답 |
 | FASTQ | 리드 서열 + 글자별 품질 점수. 시퀀서 출력 | 원시 이벤트 로그 | Day 1, 질답 |
 | VCF | 위치별 변이 목록 | diff 리포트 | Day 1, 질답 |
@@ -43,6 +43,13 @@
 | WGS, whole-genome sequencing (전장 유전체 시퀀싱) | 전장 유전체 시퀀싱. 유전체 전체를 읽음 | 전수 스캔 | MRD-EDGE |
 | Targeted panel (표적 패널) | 정해진 유전자만 골라 깊게 읽음 | 일부 컬럼만 깊게 인덱싱 | Fragmentia-AI |
 | ULP-WGS, ultra-low-pass WGS (초저심도 WGS) | 초저심도 WGS (약 0.1x). 넓고 아주 얕게 읽음 | 전체를 아주 희박하게 샘플링 | Fragmentia-AI |
+| Low-pass WGS (저심도 WGS) | 유전체 전체를 약 0.5~5x로 얕게 읽음 | 전체를 희박하게 샘플링 | Day 2 질답 |
+| WES, whole-exome sequencing (전장 엑솜 시퀀싱) | 단백질을 만드는 부분(유전체의 약 1~2%)만 깊게 읽음 | 일부 컬럼만 전수 | Day 2 질답 |
+| Exome / exon (엑솜 / 엑손) | 유전자 중 단백질 설계도로 남는 부분(엑손)과 그 전체(엑솜). 유전체의 약 1~2% | | Day 2 질답 |
+| BED file (BED 파일) | 표적 구간을 참조 좌표로 적은 목록 (염색체, 시작, 끝) | 쿼리할 키 범위 목록 | Day 2 질답 |
+| CGP, comprehensive genomic profiling (포괄적 유전체 프로파일링) | 수백 개 암 유전자를 담은 큰 표적 패널. 치료 약 선택용 | | Day 2 질답 |
+| PCR duplicate (PCR 중복) | 같은 분자가 PCR로 복사되어 여러 리드로 읽힌 것. 제거 대상 | 재시도로 중복 적재된 레코드 | Day 2 질답 |
+| UMI, unique molecular identifier (분자 바코드) | 복사 전 분자마다 붙이는 무작위 바코드. 중복 판별과 오류 보정에 씀 | 원본 레코드 ID | Day 2 질답 |
 | Base quality (염기 품질) | 시퀀서가 각 글자에 매긴 신뢰도 점수 | 관측별 confidence | MRD-EDGE |
 | Sequencing error (시퀀싱 오류) | 시퀀서나 실험 과정이 만든 가짜 변이 | 라벨 노이즈, 센서 노이즈 | MRD-EDGE |
 
@@ -58,10 +65,12 @@
 | Tumor fraction, TF (종양 분율) | cfDNA 중 ctDNA의 비율 | 양성 클래스 비율 | MRD-EDGE |
 | Fragmentome (조각체) | 한 샘플의 조각 길이·끝 서열·위치 패턴 전체 | 메타데이터 분포 | Day 2, Fragmentia-AI Introduction |
 | End motif (끝 서열) | 조각 양 끝 몇 염기의 서열. 잘린 방식의 흔적 | 경계 토큰 | Day 2, Fragmentia-AI Introduction |
+| Breakpoint motif (절단점 모티프) | 조각이 잘린 자리 안팎 몇 글자. Fragmentia는 양쪽 6 bp를 참조에서 덧붙여 봄 | 경계 양쪽 문맥 토큰 | Day 2 질답, Fragmentia-AI Methods |
 | Fragment length entropy (조각 길이 엔트로피) | 구간 안 조각 길이 분포의 퍼짐. ctDNA가 섞이면 높아짐 | 분산 피처 | Day 2, MRD-EDGE Fig 2d |
 | GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
 | ctDNA enrichment, digital (디지털 ctDNA 농축) | 모델 점수로 ctDNA일 가능성이 높은 조각만 골라내는 것 | MIL instance retrieval | Day 2 질답, Fragmentia-AI Methods |
-| DNA methylation (DNA 메틸화) | 염기에 붙는 화학 표지. 조직마다 패턴이 다름. 일반 WGS로는 안 읽힘 | | Day 2, Fragmentia-AI Introduction |
+| DNA methylation (DNA 메틸화) | C 위에 붙는 화학 표지(CH₃). 글자는 그대로, 유전자 켜고 끄기에 관여. 조직·암마다 패턴이 다름. 일반 시퀀싱으로는 안 읽힘 | 세포 종류별 feature flag 설정 | Day 2, Fragmentia-AI Introduction |
+| Methylation atlas (메틸화 아틀라스) | 조직별로 어느 CpG 좌표가 메틸화돼 있는지 모은 참조 프로필 | 클래스별 피처 프로필 | Day 2 질답 |
 
 ## 변이와 신호
 
