@@ -77,3 +77,33 @@
 - **조금 더**: 깊이(coverage) = 총 리드 길이 / 읽는 영역 크기. 같은 시퀀싱 예산이면 영역이 좁을수록 깊어진다.
 - **논문에서는**: [논문] MRD-EDGE는 이 한계를 "너비가 깊이를 대체한다"로 풀고 혈장 WGS 30x를 쓴다. Fragmentia-AI는 표적 패널(학습)과 ULP-WGS(확장)를 쓰고, 입력을 기존의 약 0.1%–1%로 줄인다. (처음 나온 곳: Day 1, MRD-EDGE Introduction 2–3문단 / Fragmentia-AI Introduction 2문단)
 - **더 보기**: Day 3에서 두 설정의 기대 암 조각 수를 직접 계산한다.
+
+## Duplicates, UMI, and overlapping fragments (중복, UMI, 겹치는 조각)
+
+- **한 줄**: 같은 위치를 덮는 조각이 여러 개인 것은 정상이다. 서로 다른 세포에서 나온 서로 다른 분자이기 때문이다. 지우는 것은 **같은 분자가 PCR로 복사된 것**(PCR duplicate)뿐이다.
+- **왜 복사본이 생기나** [배경]: 라이브러리 준비 때 양을 늘리려고 PCR로 분자를 복사한다. 그러면 원래 분자 하나가 리드 여러 개로 읽힌다. 이걸 그대로 세면 조각 하나를 여러 번 센 셈이라 개수와 변이 빈도가 왜곡된다.
+- **어떻게 구분하나**: (1) 시작·끝 좌표가 정확히 같으면 복사본으로 본다. cfDNA는 조각 길이가 비슷해서 서로 다른 분자가 우연히 같은 좌표를 가질 수 있다는 약점이 있다. (2) UMI(unique molecular identifier): 복사하기 전에 분자마다 무작위 바코드를 붙인다. 좌표와 UMI가 같으면 같은 분자의 복사본이다. 복사본끼리 모아 합의 서열(consensus)을 만들면 시퀀싱 오류도 줄어든다. 깊은 표적 패널에서 특히 중요하다.
+- **ML 비유**: 중복 제거 = 같은 레코드가 재시도로 여러 번 들어온 것을 dedup하는 것. UMI = 원본 레코드 ID. 다른 레코드가 같은 키(좌표)를 가진 것은 지우면 안 된다.
+- **조각 수는 중요한가**: 분석에 따라 다르다. CNV는 창별 조각 수 자체가 신호라서, 중복을 지운 뒤의 정확한 개수가 중요하다 (→ 06). Fragmentia는 조각을 무작위로 뽑아 하나씩 모델에 넣으니, "이 위치에 조각이 몇 개인가"를 피처로 직접 쓰지는 않는다. 다만 조각이 많은 구간에서 더 자주 뽑히니 간접적으로는 반영된다 [해석].
+- **논문에서는**: [논문] Fragmentia-AI 패널 데이터: cfDNA에 UMI를 붙이고, 정렬 후 중복 제거, 같은 위치의 read pair를 UMI로 묶어 consensus read family를 만든다. ULP-WGS는 PCR-free 라이브러리다 (Methods). MRD-EDGE: NovoSort MarkDuplicates로 중복을 표시한다 (Methods "Preprocessing, quality control..."). (처음 나온 곳: Day 2 질답)
+
+## Sequencing assay types: WGS, low-pass WGS, WES, panel, CGP (시퀀싱 검사 종류)
+
+- **한 줄**: 모두 NGS(차세대 시퀀싱)다. 차이는 **어디를 읽나(너비)**와 **몇 번 읽나(깊이)**다. 같은 예산이면 너비와 깊이는 반비례한다.
+- **표** [배경, 대략값]:
+
+| Assay (검사) | 읽는 범위 | 보통 깊이 | 주 용도 | 두 논문 |
+|---|---|---|---|---|
+| NGS, next-generation sequencing (차세대 시퀀싱) | 아래 전부를 아우르는 기술 이름 | | | |
+| WGS, whole-genome sequencing (전장 유전체) | 30억 bp 전체 | 30x (종양은 60~100x) | 모든 변이, CNV, 구조 변이 | MRD-EDGE 혈장·종양·정상 |
+| Low-pass WGS (저심도 WGS) | 전체 | 약 0.5~5x | CNV, fragmentomics (DELFI 등) | |
+| ULP-WGS, ultra-low-pass (초저심도 WGS) | 전체 | 약 0.1x | 종양 분율 추정, fragmentomics | Fragmentia 확장 검증 (0.1x) |
+| WES, whole-exome sequencing (전장 엑솜) | 단백질을 만드는 부분(엑솜)만, 유전체의 약 1~2% | 약 100x 이상 | 유전자 안 변이 | |
+| Targeted panel (표적 패널) | 정한 유전자 수십~수천 개 | 1,000~30,000x 이상 | 알려진 변이를 깊게 | Fragmentia 학습 (2,365개 유전자, 646 kb, 30,000x) |
+| CGP, comprehensive genomic profiling (포괄적 유전체 프로파일링) | 큰 표적 패널 (수백 개 암 유전자) | 수백~수천x | 치료 약 선택용 변이 찾기 | |
+| Tumor-informed custom panel (맞춤 패널) | 환자 종양에서 찾은 변이 수십 곳 | 매우 깊게 | 환자별 MRD 추적 | MRD-EDGE가 한계로 지적 |
+
+- **주의**: "low pass"는 "깊이가 낮다(얕게 읽는다)"는 뜻이다. 0.1x면 유전체의 대부분 위치는 한 번도 안 읽힌다. 위치 하나하나는 못 보지만, 조각 수천만 개의 길이·위치 분포나 넓은 구간의 개수는 볼 수 있다.
+- **ML 비유**: 너비 = 피처 수, 깊이 = 피처당 샘플 수. MRD에서 신호가 희소하면 "피처당 샘플 수"보다 "총 양성 샘플 수"가 중요해서 너비가 이긴다 (MRD-EDGE의 논리).
+- **논문에서는**: [논문] Fragmentia-AI 패널 SHIELDING ULTRA: 2,365개 암 관련 유전자, 646 kb, cfDNA 평균 30,000x, 백혈구 9,000x. 대장암 소형 패널 65 kb. ULP-WGS 0.1x (Methods). MRD-EDGE 혈장 WGS 목표 30x. (처음 나온 곳: Day 2 질답. Day 3에서 계산으로 다시 본다)
+

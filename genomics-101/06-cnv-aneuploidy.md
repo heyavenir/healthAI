@@ -16,7 +16,9 @@
 - **한 줄**: 종양에서 어떤 구간이 3개로 늘면, 혈장에서 그 구간을 덮는 조각이 TF에 비례해 조금 많아진다. 구간별 조각 수(read depth)의 미세한 기울기가 신호다.
 - **ML 비유**: 구간별 카운트에서 배치 효과(GC, mappability, 실험 차이)를 먼저 빼고 남은 잔차를 보는 문제. MRD-EDGE는 정상인 혈장 패널(panel of normals)로 robust PCA를 학습해 배경을 뺀다.
 - **조금 더**: 기대 변화량은 대략 TF × (복제 수 변화 / 2)다 [배경, 근사]. TF 10⁻⁴에서 한 구간이 1개 늘면 depth가 약 0.005% 늘 뿐이다. 그래서 바뀐 구간이 넓어야(수백 Mb) 합쳐서 잡힌다.
-- **논문에서는**: [논문] MRD-EDGE_CNV: read depth 잡음 제거 후 AUC 0.92 at TF 5×10⁻⁵ (Fig 2b). (처음 나온 곳: Day 2, MRD-EDGE Results "Multiple features enhance ctDNA detection with MRD-EDGE_CNV")
+- **"구간"은 얼마나 긴가 (Day 2 질답)**: 조각(약 167 bp)보다 훨씬 길다. 먼저 유전체를 고정 크기 창(bin)으로 자르고 창마다 조각 수를 센다. 창 크기는 보통 10 kb~1 Mb다 (ichorCNA 같은 도구는 1 Mb를 흔히 쓴다 [배경]). 그다음 종양에서 복제 수가 바뀐 구간(보통 수 Mb~염색체 팔 전체)에 속한 창들을 합친다.
+- **얼마나 많은 데이터를 봐야 하나** [해석, 대략 계산]: 30x WGS에서 10 kb 창 하나에 조각 약 1,000개가 떨어진다 (10,000 bp × 30 / 리드 쌍당 약 300 bp). 셀 때 생기는 우연 오차는 약 √1,000 ≈ 32개, 즉 약 3%다. 그런데 TF 10⁻⁴에서 2벌 → 3벌로 늘어난 구간의 기대 증가는 약 TF/2 = 0.005%다. 창 하나로는 신호가 오차보다 수백 배 작다. 창 N개를 합치면 오차가 √N배 줄어든다. 그래서 바뀐 구간이 넓을수록(수백 Mb~Gb) 잡히고, 필요한 이수성을 1 Gb → 200 Mb로 줄인 것이 MRD-EDGE_CNV의 성과다. 실제로는 GC·mappability 같은 배경 잡음이 우연 오차보다 커서, 그걸 지우는 것(rPCA + PON)이 핵심이다. 주의: 이 단순 계산만으로는 논문이 보고한 TF 5×10⁻⁵ 검출(고 TF 대장암 환자 CRC-930 혈장을 정상 혈장에 섞은 25회 반복 실험, Fig 2b)이 빠듯해 보인다. 그 환자의 이수성 범위와 혼합 샘플의 깊이를 Day 11에서 확인한다 (확인 필요).
+- **논문에서는**: [논문] MRD-EDGE_CNV: read depth 잡음 제거 후 AUC 0.92 at TF 5×10⁻⁵ (Fig 2b). 정상인 혈장 패널(PON)에서 10 kb 창 단위로 중앙값 정규화한 read depth를 쓴다 (Methods "Plasma read depth denoising"). 종양 쪽 CNV는 1.5 Mb보다 큰 것만 쓴다 (Methods, Sequenza). (처음 나온 곳: Day 2, MRD-EDGE Results "Multiple features enhance ctDNA detection with MRD-EDGE_CNV")
 - **그림**: [MRD-EDGE Fig 2a–b](https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/)
 
 ## BAF and copy-neutral LOH (BAF와 복제수 중립 LOH)

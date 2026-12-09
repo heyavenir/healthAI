@@ -43,6 +43,11 @@
 | WGS, whole-genome sequencing (전장 유전체 시퀀싱) | 전장 유전체 시퀀싱. 유전체 전체를 읽음 | 전수 스캔 | MRD-EDGE |
 | Targeted panel (표적 패널) | 정해진 유전자만 골라 깊게 읽음 | 일부 컬럼만 깊게 인덱싱 | Fragmentia-AI |
 | ULP-WGS, ultra-low-pass WGS (초저심도 WGS) | 초저심도 WGS (약 0.1x). 넓고 아주 얕게 읽음 | 전체를 아주 희박하게 샘플링 | Fragmentia-AI |
+| Low-pass WGS (저심도 WGS) | 유전체 전체를 약 0.5~5x로 얕게 읽음 | 전체를 희박하게 샘플링 | Day 2 질답 |
+| WES, whole-exome sequencing (전장 엑솜 시퀀싱) | 단백질을 만드는 부분(유전체의 약 1~2%)만 깊게 읽음 | 일부 컬럼만 전수 | Day 2 질답 |
+| CGP, comprehensive genomic profiling (포괄적 유전체 프로파일링) | 수백 개 암 유전자를 담은 큰 표적 패널. 치료 약 선택용 | | Day 2 질답 |
+| PCR duplicate (PCR 중복) | 같은 분자가 PCR로 복사되어 여러 리드로 읽힌 것. 제거 대상 | 재시도로 중복 적재된 레코드 | Day 2 질답 |
+| UMI, unique molecular identifier (분자 바코드) | 복사 전 분자마다 붙이는 무작위 바코드. 중복 판별과 오류 보정에 씀 | 원본 레코드 ID | Day 2 질답 |
 | Base quality (염기 품질) | 시퀀서가 각 글자에 매긴 신뢰도 점수 | 관측별 confidence | MRD-EDGE |
 | Sequencing error (시퀀싱 오류) | 시퀀서나 실험 과정이 만든 가짜 변이 | 라벨 노이즈, 센서 노이즈 | MRD-EDGE |
 
@@ -62,7 +67,7 @@
 | Fragment length entropy (조각 길이 엔트로피) | 구간 안 조각 길이 분포의 퍼짐. ctDNA가 섞이면 높아짐 | 분산 피처 | Day 2, MRD-EDGE Fig 2d |
 | GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
 | ctDNA enrichment, digital (디지털 ctDNA 농축) | 모델 점수로 ctDNA일 가능성이 높은 조각만 골라내는 것 | MIL instance retrieval | Day 2 질답, Fragmentia-AI Methods |
-| DNA methylation (DNA 메틸화) | 염기에 붙는 화학 표지. 조직마다 패턴이 다름. 일반 WGS로는 안 읽힘 | | Day 2, Fragmentia-AI Introduction |
+| DNA methylation (DNA 메틸화) | C 위에 붙는 화학 표지(CH₃). 글자는 그대로, 유전자 켜고 끄기에 관여. 조직·암마다 패턴이 다름. 일반 시퀀싱으로는 안 읽힘 | 세포 종류별 feature flag 설정 | Day 2, Fragmentia-AI Introduction |
 
 ## 변이와 신호
 
