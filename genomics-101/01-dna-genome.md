@@ -38,6 +38,14 @@
 - **그림**: [Wikimedia: DNA double helix](https://commons.wikimedia.org/wiki/File:DNA_double_helix.svg)
 - **논문에서는**: (처음 나온 곳: Day 1, 질답)
 
+## 5′ and 3′ ends (DNA의 방향, 5′ 끝과 3′ 끝)
+
+- **한 줄**: DNA 한 가닥에는 방향이 있다. 시작 쪽을 5′(파이브 프라임), 끝 쪽을 3′(쓰리 프라임)이라 부른다. 서열은 관례상 5′ → 3′ 방향으로 왼쪽에서 오른쪽으로 쓴다.
+- **ML 비유**: 문자열의 앞(index 0)과 뒤(index −1). 두 가닥은 서로 반대 방향이라, 같은 이중 나선을 반대 가닥에서 읽으면 뒤집힌 상보 서열(reverse complement)이 된다.
+- **주의**: 이름의 숫자는 DNA 뼈대를 이루는 당 분자의 탄소 번호에서 왔다 [배경]. 분석에서는 "왼쪽 끝 / 오른쪽 끝"으로 이해하면 충분하다. 조각 논문에서 5′ 끝 motif라 하면 조각 시작 몇 글자를 말한다.
+- **논문에서는**: [논문] Fragmentia-AI Fig 6C–D: 5′ 끝 토큰과 3′ 끝 토큰의 attention 차이. (처음 나온 곳: Day 2 질답)
+- **그림**: [NHGRI: Double Helix](https://www.genome.gov/genetics-glossary/Double-Helix)
+
 ## Homologous chromosomes, allele, heterozygous (상동염색체, 대립유전자, 이형접합)
 
 - **한 줄**: 같은 번호의 두 염색체(엄마 판, 아빠 판)를 상동염색체라 한다. 같은 위치에 있는 서로 다른 버전을 대립유전자(allele)라 한다. 한 위치에서 두 판의 염기가 다르면 이형접합(heterozygous), 같으면 동형접합(homozygous)이다.

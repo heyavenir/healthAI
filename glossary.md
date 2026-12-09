@@ -66,6 +66,8 @@
 | Fragmentome (조각체) | 한 샘플의 조각 길이·끝 서열·위치 패턴 전체 | 메타데이터 분포 | Day 2, Fragmentia-AI Introduction |
 | End motif (끝 서열) | 조각 양 끝 몇 염기의 서열. 잘린 방식의 흔적 | 경계 토큰 | Day 2, Fragmentia-AI Introduction |
 | Breakpoint motif (절단점 모티프) | 조각이 잘린 자리 안팎 몇 글자. Fragmentia는 양쪽 6 bp를 참조에서 덧붙여 봄 | 경계 양쪽 문맥 토큰 | Day 2 질답, Fragmentia-AI Methods |
+| 5′ / 3′ end (5′ 끝 / 3′ 끝) | DNA 가닥의 시작 쪽 / 끝 쪽. 서열은 5′→3′로 씀 | 문자열 index 0 / −1 | Day 2 질답 |
+| IUPAC code (IUPAC 염기 코드) | 여러 글자 중 하나를 뜻하는 문자. R = A/G, Y = C/T, N = 아무거나 | 정규식 문자 클래스 | Day 2 질답, Fragmentia-AI Fig 6G |
 | Fragment length entropy (조각 길이 엔트로피) | 구간 안 조각 길이 분포의 퍼짐. ctDNA가 섞이면 높아짐 | 분산 피처 | Day 2, MRD-EDGE Fig 2d |
 | GC content (GC 함량) | 서열 중 G·C 비율. 생물학 신호이자 실험 편향 | 교란 변수 | Day 2, Fragmentia-AI Fig 6B |
 | ctDNA enrichment, digital (디지털 ctDNA 농축) | 모델 점수로 ctDNA일 가능성이 높은 조각만 골라내는 것 | MIL instance retrieval | Day 2 질답, Fragmentia-AI Methods |
