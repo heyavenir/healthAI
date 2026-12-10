@@ -12,6 +12,8 @@
 | Reference sequence vs read sequence (참조 서열 vs 읽은 서열) | 조각 좌표로 참조에서 잘라 온 서열 vs 시퀀서가 실제로 읽은 서열. 차이가 변이·오류 | 기준값 조회 vs 관측값 | Day 2 질답, Fragmentia-AI Methods |
 | Gene vs genome (유전자 vs 유전체) | 유전자는 기능 단위 구간(약 2만 개), 유전체는 30억 bp 전체 | | Day 2 질답 |
 | Chromosome (염색체) | 유전체를 나눠 담은 큰 덩어리. 사람은 23쌍 | 샤드 | 기본 |
+| Haploid / diploid (반수체 / 이배체) | 염색체 23개 한 벌(약 31억 bp, 약 3.3 pg) / 두 벌(몸 세포, 약 6.6 pg) | | Day 3 질답 |
+| ng, pg (나노그램, 피코그램) | 10⁻⁹ g, 10⁻¹² g. 1 ng = 1,000 pg. cfDNA 양의 단위 | | Day 3 질답 |
 | Nucleus (세포핵) | 세포 안에서 DNA 대부분을 보관하는 공간 | 스토리지 | Day 1, 질답 |
 | Homologous chromosomes (상동염색체) | 같은 번호의 염색체 두 개. 하나는 엄마, 하나는 아빠 유래 | 같은 스키마의 테이블 두 벌 | Day 1, 질답 |
 | Allele (대립유전자) | 같은 위치에 있는 서로 다른 버전 | 같은 키의 다른 값 | Day 1, 질답 |
