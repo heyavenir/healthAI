@@ -28,5 +28,6 @@
 
 - **한 줄**: 이형접합 위치에서 엄마 판:아빠 판 조각 비율은 보통 50:50이다. 종양에서 한쪽 판이 늘거나 없어지면 혈장에서 이 비율이 TF만큼 기운다. 이것이 BAF 신호다.
 - **조금 더**: 복제 수는 2개 그대로인데 한쪽 판이 두 벌로 바뀐 경우(copy-neutral LOH)는 depth로는 안 보이고 BAF로만 보인다 (→ 02 Both parental haplotypes).
+- **숫자 예시 (Day 2 질답)** [해석]: 이름의 B allele은 이형접합 위치 두 글자 중 한쪽(관례상 참조와 다른 글자)이고, BAF는 그 위치를 덮은 리드 중 B 글자 비율이다. 정상이면 약 50%다. TF 10%인 환자에서 종양이 어떤 구간의 아빠 판을 잃었다고 하자 (엄마 판 1벌만 남음). 정상 세포 90%는 엄마 1 : 아빠 1, 종양 10%는 엄마 1 : 아빠 0이다. 혈장의 엄마 판 비율 = (0.9 + 0.1) / (0.9 × 2 + 0.1) = 1.0 / 1.9 ≈ 52.6%. 50%에서 2.6%p 기울었다. TF 10⁻⁴이면 기울기가 약 0.0025%p라, 이형접합 위치 수십만 곳을 합쳐야 한다. MRD-EDGE는 BAF를 이형접합 SNP 50개 단위로 묶어 본다 (Methods "Evaluation of B-allele frequency in plasma").
 - **논문에서는**: [논문] MRD-EDGE_CNV: BAF 피처 AUC 0.95 at TF 5×10⁻⁵ (Fig 2c). "Copy neutral LOH (cnLOH) cannot be captured by read depth skews." (처음 나온 곳: Day 2, MRD-EDGE Fig 2c)
 - **그림**: [MRD-EDGE Fig 2c](https://pmc.ncbi.nlm.nih.gov/articles/PMC7616143/)
