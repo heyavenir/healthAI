@@ -113,3 +113,87 @@
 - **ML 비유**: 너비 = 피처 수, 깊이 = 피처당 샘플 수. MRD에서 신호가 희소하면 "피처당 샘플 수"보다 "총 양성 샘플 수"가 중요해서 너비가 이긴다 (MRD-EDGE의 논리).
 - **논문에서는**: [논문] Fragmentia-AI 패널 SHIELDING ULTRA: 2,365개 암 관련 유전자, 646 kb, cfDNA 평균 30,000x, 백혈구 9,000x. 대장암 소형 패널 65 kb. ULP-WGS 0.1x (Methods). MRD-EDGE 혈장 WGS 목표 30x. (처음 나온 곳: Day 2 질답. Day 3에서 계산으로 다시 본다)
 
+
+## Raw depth vs unique depth (원시 깊이 vs 고유 깊이)
+
+- **한 줄**: 원시 깊이는 한 위치를 덮는 **리드** 수다. 고유 깊이는 중복을 합친 뒤 남는 **서로 다른 분자** 수다. 고유 깊이는 GE를 넘을 수 없다 (→ [02 GE](02-cfdna-biology.md#genome-equivalents-ge-게놈-당량-시험관-속-분자-수의-상한)).
+- **ML 비유**: 원시 깊이 = 로그 줄 수, 고유 깊이 = dedup 후 고유 이벤트 수. 학습 샘플 수로 세야 하는 것은 후자다.
+- **조금 더** [해석]: 
+  - 깊이 ≪ GE (예: WGS 30x, GE 약 3,000): 거의 모든 리드가 서로 다른 분자다. 대신 시험관 속 분자의 약 1%만 읽는다.
+  - 깊이 ≫ GE (예: 패널 30,000x): 같은 분자를 평균 여러 번 읽는다. UMI로 복사본을 묶어 합의 서열을 만들면 오류는 줄지만, 고유 깊이는 GE 근처에서 멈춘다. 남는 리드는 "같은 분자를 여러 번 읽어 오류를 지우는 데" 쓰인다.
+  - Library complexity (라이브러리 복잡도): 라이브러리에 서로 다른 분자가 얼마나 있나. 시퀀싱을 더 해도 새 분자가 안 나오면 복잡도가 바닥난 것이다 (saturation).
+- **논문에서는**: [논문] Fragmentia-AI 패널은 cfDNA 평균 30,000x, UMI로 consensus read family를 만든다. 학습 코호트 샘플당 cfDNA 조각 수 중앙값은 약 1,200만 개다 (Methods "Sample processing for modeling"). [해석] 1,200만 × 167 bp / 646 kb ≈ 고유 깊이 약 3,100x. 원시 30,000x 중 서로 다른 분자는 약 10분의 1이라는 뜻이고, GE 약 3,000과 맞는다. (처음 나온 곳: Day 3)
+
+## Fragments per sample by assay (검사별 샘플당 조각 수)
+
+- **한 줄**: 샘플 하나에서 얻는 조각 수 ≈ 깊이 × 읽은 영역 크기 / 조각당 읽은 염기 수.
+- **숫자로 보면** [해석, 계산. 2×150 bp paired-end, 유전체 31억 bp, 조각 167 bp 가정]:
+
+| 설정 | 계산 | 샘플당 조각 수 |
+|---|---|---|
+| 혈장 WGS 30x (MRD-EDGE) | 30 × 3.1×10⁹ / 300 | 약 3×10⁸ |
+| ULP-WGS 0.1x (Fragmentia 확장) | 0.1 × 3.1×10⁹ / 300 | 약 1×10⁶ |
+| 패널 646 kb, 고유 깊이 약 3,000x (Fragmentia 학습) | 3,000 × 646,000 / 167 | 약 1.2×10⁷ (논문 중앙값 약 1,200만과 일치) |
+
+- **조금 더**: 조각 수가 많다고 쓸모 있는 조각이 많은 것은 아니다. 변이 기반 방법에 쓸모 있는 것은 **변이 위치를 덮은** 조각뿐이고, 모양 기반 방법은 모든 조각을 쓴다 (→ [04 기대 변이 조각 수](04-variants-vaf.md#expected-mutant-fragments-and-vaf--tf2-기대-변이-조각-수와-vaf--tf2)).
+- **논문에서는**: [논문] Fragmentia-AI는 학습 때 epoch마다 샘플당 3,000개, 추론 때 128,000개만 쓴다. 128개 AUC 0.638, 1,280개 0.947, 128,000개 0.988에서 평탄해진다 (Results). 즉 패널 조각의 약 1%, ULP-WGS 조각의 약 10%만 쓴다 [해석]. (처음 나온 곳: Day 3)
+
+## SAM/BAM record: one line per read (BAM 레코드 한 줄 = 리드 하나)
+
+- **한 줄**: BAM의 한 줄은 조각이 아니라 **리드 하나**다. paired-end면 조각 하나가 두 줄(R1, R2)이다. 필수 필드는 11개다 [배경, SAM 명세].
+
+| 필드 | 뜻 | pysam 속성 | 두 논문에서 |
+|---|---|---|---|
+| QNAME | 리드 이름. R1과 R2가 같다 | `query_name` | 짝 맞추기 |
+| FLAG | 상태 비트 (아래 항목) | `flag`, `is_read1` 등 | 필터 |
+| RNAME, POS | 염색체, 시작 위치 | `reference_name`, `reference_start` | 조각 좌표 |
+| MAPQ | 정렬 신뢰도 | `mapping_quality` | Fragmentia ≥30 |
+| CIGAR | 정렬 모양 (아래 항목) | `cigartuples` | clip 제외 |
+| RNEXT, PNEXT | 짝 리드의 염색체, 위치 | `next_reference_start` | |
+| TLEN | 조각 길이 (부호 있음) | `template_length` | 조각 길이 |
+| SEQ, QUAL | 읽은 염기, 염기 품질 | `query_sequence`, `query_qualities` | MRD-EDGE 텐서, BQ 필터 |
+
+- **조금 더**: 필수 필드 뒤에 태그(`MQ` 짝의 MAPQ, `NM` edit distance, UMI 태그 등)가 붙는다. MRD-EDGE의 edit distance 피처는 `NM` 같은 값에서 온다 [해석].
+- **주의**: 좌표계가 둘이다. SAM 텍스트의 POS는 1부터 센다(1-based). pysam과 BED는 0부터 세고 끝은 포함하지 않는다(0-based half-open). 한 칸 어긋나면 변이 위치의 염기가 옆 글자로 바뀐다.
+- **논문에서는**: [논문] MRD-EDGE는 pysam(v0.15.2)으로 변이를 담은 alignment를 뽑는다 (Methods). Fragmentia-AI는 BAM에서 MAPQ ≥30 paired-end 리드로 조각 시작·끝 좌표를 정한다 (Methods "Sample processing for modeling"). (처음 나온 곳: Day 4)
+- **그림**: [SAM 명세 PDF 1.4절 예시](https://samtools.github.io/hts-specs/SAMv1.pdf)
+- **더 보기**: [pysam API](https://pysam.readthedocs.io/en/latest/api.html)
+
+## SAM FLAG (상태 비트)
+
+- **한 줄**: 리드 상태를 비트로 묶은 정수 하나다. 필터의 대부분이 이 비트로 한다 [배경].
+
+| 비트 | 값 | 뜻 | 보통 처리 |
+|---|---|---|---|
+| 0x1 | 1 | paired | |
+| 0x2 | 2 | proper pair: 두 리드가 예상 방향·거리로 붙음 | 조각 좌표는 proper pair만 |
+| 0x4 / 0x8 | 4 / 8 | 이 리드 / 짝이 정렬 안 됨 | 제외 |
+| 0x10 / 0x20 | 16 / 32 | 이 리드 / 짝이 역방향 | 방향 판단 |
+| 0x40 / 0x80 | 64 / 128 | R1 / R2 | R1·R2 비교 |
+| 0x100 | 256 | secondary (다른 후보 위치) | 제외 |
+| 0x400 | 1024 | PCR/광학 중복 | 제외 |
+| 0x800 | 2048 | supplementary (리드가 쪼개져 다른 곳에도 붙음) | 제외 |
+
+- **예**: FLAG 99 = 1+2+32+64 (paired, proper, 짝이 역방향, R1). FLAG 147 = 1+2+16+128 (paired, proper, 자신이 역방향, R2). cfDNA 조각 하나의 전형적인 짝이다.
+- **더 보기**: [Explain SAM flags](https://broadinstitute.github.io/picard/explain-flags.html)
+- (처음 나온 곳: Day 4)
+
+## CIGAR and soft clipping (CIGAR와 soft clip)
+
+- **한 줄**: CIGAR는 리드의 각 글자가 참조에 어떻게 붙었는지를 압축한 문자열이다. `M` 정렬됨, `I` 삽입, `D` 삭제, `S` soft clip(리드에는 있지만 참조에 안 붙은 끝 부분) 등 [배경].
+- **예**: `5S140M5S` = 앞 5글자와 뒤 5글자는 참조에 안 붙었고, 가운데 140글자만 정렬됨.
+- **조금 더**: soft clip은 어댑터 잔재, 구조 변이 경계, 정렬 실패에서 생긴다. clip된 부분의 "변이"는 믿을 수 없다. 또 리드 시작 좌표 `reference_start`는 clip을 뺀 첫 정렬 위치라, 조각 끝 좌표를 정할 때 clip을 어떻게 다루는지가 결과를 바꾼다 [해석].
+- **논문에서는**: [논문] MRD-EDGE는 변이가 리드의 **정렬된 부분**에 있고 그 위치에 clip이나 soft mask가 없는 리드만 쓴다. 텐서에서 indel과 soft mask는 N으로 채운다 (Methods). (처음 나온 곳: Day 4)
+
+## Fragment coordinates from a read pair (리드 쌍에서 조각 좌표 얻기)
+
+- **한 줄**: proper pair에서 왼쪽 리드의 시작 = 조각 시작, 시작 + TLEN = 조각 끝(0-based half-open)이다. TLEN의 절댓값이 조각 길이(insert size)다 [배경].
+- **조금 더**: TLEN은 왼쪽 리드에서 양수, 오른쪽 리드에서 음수다. 두 리드를 다 세면 조각을 두 번 센다. 그래서 TLEN > 0인 리드만 보면 조각을 한 번씩 센다. 조각이 리드보다 짧으면 어댑터까지 읽히고(read-through), 정렬기가 그 끝을 clip한다.
+- **ML 비유**: 두 줄을 조각 하나로 묶는 group-by(QNAME). TLEN > 0 필터는 그 group-by를 스트리밍으로 피하는 요령이다.
+- **논문에서는**: [논문] MRD-EDGE는 insert size 40–240 bp 밖의 조각을 버린다 (genomic DNA 오염 감소, Methods). Fragmentia-AI는 조각 좌표를 ±6 bp 넓혀 참조 서열을 가져오고 ≤250 bp만 남긴다 (Methods). (처음 나온 곳: Day 4)
+
+## Pileup (파일업)
+
+- **한 줄**: 위치 하나를 기준으로, 그 위치를 덮는 모든 리드의 염기를 세로로 모은 것. 변이 위치에서 "누가 무슨 염기를 가졌나"를 볼 때 쓴다 [배경].
+- **조금 더**: pysam의 `pileup()`은 기본으로 중복·저품질 리드를 거르고, R1·R2가 겹치면 한쪽 품질을 낮추는 등 **보이지 않는 필터**가 있다. 직접 필터하려면 `stepper="nofilter"`, `ignore_overlaps=False`, `min_base_quality=0`으로 끄고 코드에서 거른다.
+- **논문에서는**: MRD-EDGE식 변이 조각 추출은 변이 위치의 pileup에서 시작한다 [해석]. 실습: [study/day04.md](../study/day04.md) 4절. (처음 나온 곳: Day 4)

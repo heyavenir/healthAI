@@ -16,6 +16,8 @@
 | cfDNA, ctDNA | 모델 입력의 정체 | [02](02-cfdna-biology.md) |
 | Tumor fraction, TF (종양 분율) | 양성 비율. 문제의 난이도 | [02](02-cfdna-biology.md) |
 | Targeted panel vs WGS (표적 패널과 WGS) | 데이터를 어떻게 얻나 | [03](03-sequencing-formats.md) |
+| Genome equivalents, GE (게놈 당량) | 시험관 속 분자 수. 어떤 깊이로 읽어도 넘을 수 없는 천장 | [02](02-cfdna-biology.md#genome-equivalents-ge-게놈-당량-시험관-속-분자-수의-상한), [04](04-variants-vaf.md#expected-mutant-fragments-and-vaf--tf2-기대-변이-조각-수와-vaf--tf2) |
+| BAM → model input (BAM에서 모델 입력까지) | 무엇을 버리고 남기나 | [03](03-sequencing-formats.md#sambam-record-one-line-per-read-bam-레코드-한-줄--리드-하나), [05](05-sequencing-errors.md#filters-for-variant-fragments-변이-조각-필터) |
 | Tumor-informed vs plasma-only (종양 정보 기반 vs 혈장 단독) | 사전 정보를 쓰나 | [04](04-variants-vaf.md) |
 | Signal sources in cfDNA (cfDNA 속 암 신호의 종류) | 변이·복제 수·메틸화·조각 모양 중 무엇을 보나 | [02](02-cfdna-biology.md#signal-sources-in-cfdna-cfdna-속-암-신호의-종류), [06](06-cnv-aneuploidy.md), [07](07-fragmentomics.md) |
 
