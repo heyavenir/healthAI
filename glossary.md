@@ -52,6 +52,18 @@
 | UMI, unique molecular identifier (분자 바코드) | 복사 전 분자마다 붙이는 무작위 바코드. 중복 판별과 오류 보정에 씀 | 원본 레코드 ID | Day 2 질답 |
 | Base quality (염기 품질) | 시퀀서가 각 글자에 매긴 신뢰도 점수 | 관측별 confidence | MRD-EDGE |
 | Sequencing error (시퀀싱 오류) | 시퀀서나 실험 과정이 만든 가짜 변이 | 라벨 노이즈, 센서 노이즈 | MRD-EDGE |
+| Genome equivalent, GE (게놈 당량) | cfDNA 질량 / 3.3 pg. 한 위치를 덮는 서로 다른 분자 수의 상한. 10 ng ≈ 3,000 GE | 모집단 크기 N | Day 3 |
+| Raw depth vs unique depth (원시 깊이 vs 고유 깊이) | 위치를 덮는 리드 수 vs 중복을 합친 뒤 서로 다른 분자 수. 고유 깊이 ≤ GE | 로그 줄 수 vs 고유 이벤트 수 | Day 3 |
+| Library complexity (라이브러리 복잡도) | 라이브러리 속 서로 다른 분자 수. 바닥나면 더 읽어도 중복만 늘어남 | 데이터셋의 고유 샘플 수 | Day 3 |
+| Insert size / TLEN (조각 길이) | paired-end 두 리드 바깥 끝 사이 거리 = 조각 길이. BAM의 TLEN 필드 (부호 있음) | | Day 4 |
+| SAM FLAG (상태 비트) | paired, proper pair, R1/R2, 중복, secondary 등을 담은 비트 필드 | 상태 비트마스크 | Day 4 |
+| Proper pair (정상 짝) | 두 리드가 예상 방향과 거리로 정렬된 쌍 | 무결성 검사 통과 레코드 | Day 4 |
+| CIGAR / soft clip (정렬 모양 / 끝 잘림) | 리드 글자별 정렬 상태 문자열. S는 참조에 안 붙은 끝 부분 | 정렬 diff 요약 | Day 4 |
+| 0-based half-open (0부터, 끝 미포함 좌표) | pysam·BED 좌표계. SAM 텍스트 POS는 1-based | Python 슬라이스 | Day 4 |
+| Pileup (파일업) | 한 위치를 덮는 모든 리드의 염기를 모은 것 | 키 하나로 group-by | Day 4 |
+| Phred score (Phred 점수) | 오류 확률의 −10 log10. Q30 = 1/1,000 | log-scale confidence | Day 4 |
+| Blacklist (블랙리스트) | 분석에서 빼는 문제 구간 좌표 목록 (반복 서열, 센트로미어, 반복 인공물) | 고정 마스크 | Day 4 |
+| gnomAD | 수십만 명의 생식세포 변이 빈도 데이터베이스. 흔한 변이 거르기에 씀 | 외부 참조 테이블 | Day 4, MRD-EDGE Methods |
 
 ## 액체생검
 
@@ -85,6 +97,7 @@
 | Copy-neutral LOH, cnLOH (복제수 중립 이형접합성 소실) | 복제 수는 2개 그대로인데 한쪽 판만 두 벌 남은 상태. depth로는 안 보이고 BAF로만 보임 | 카운트는 같고 비율만 바뀐 경우 | Day 2, MRD-EDGE Fig 2c |
 | CHIP, clonal hematopoiesis (클론성 조혈) | 나이 들며 혈액세포에 생긴 체세포 변이. 혈장에서 종양 변이로 오인될 수 있음 | 진짜처럼 보이는 오양성 소스 | Day 2, 배경 |
 | VAF, variant allele frequency (변이 대립유전자 빈도) | 한 위치의 리드 중 변이를 가진 리드 비율 | 위치별 양성 비율 | 두 논문 |
+| VAF ≈ TF/2 | 이형접합 종양 변이는 ctDNA 조각의 절반에만 있어 혈장 VAF는 대략 TF의 절반 | 양성 instance 중 표지된 비율 | Day 3 |
 | B-allele frequency, BAF (B 대립유전자 빈도) | 이형접합 위치에서 한쪽 대립유전자의 비율 | 두 클래스의 균형 지표 | MRD-EDGE |
 | Trinucleotide context (삼염기 문맥) | 변이 앞뒤 한 글자를 포함한 3글자 문맥 | 주변 토큰 문맥 피처 | MRD-EDGE |
 | Mutational signature (변이 시그니처) | 원인(흡연, 자외선 등)별로 나타나는 변이 패턴 | 생성 과정의 지문 | MRD-EDGE |

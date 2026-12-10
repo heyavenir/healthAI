@@ -83,3 +83,12 @@
 - **논문에서는**: [논문] Fragmentia-AI 모델 점수 상위 1% 조각 154.53 ± 22.15 bp vs 무작위 166.15 ± 25.25 bp (학습셋, Fig 6A). Discussion은 원인으로 "differences in nucleosome positioning and DNA helix wrapping in tumor chromatin"을 든다. [논문] MRD-EDGE는 조각 길이를 SNV 조각의 피처로, 구간별 길이 엔트로피를 CNV 피처로 쓴다 ("ctDNA is associated with more heterogenous fragment lengths than normal cfDNA", Fig 2d). (처음 나온 곳: Day 2, Fragmentia-AI Fig 6A·Discussion / MRD-EDGE Fig 2d)
 - **그림**: [Fragmentia-AI Fig 6A](https://pmc.ncbi.nlm.nih.gov/articles/PMC13400139/)
 - **더 보기**: [Underhill 2016, PLoS Genet "Fragment Length of Circulating Tumor DNA"](https://doi.org/10.1371/journal.pgen.1006162) (Fragmentia 참고문헌 34)
+
+## Genome equivalents, GE (게놈 당량): 시험관 속 분자 수의 상한
+
+- **한 줄**: 반수체 유전체(30억 bp) 한 벌의 질량은 약 3.3 pg다. 그래서 cfDNA 질량(ng)을 3.3 pg로 나누면 "유전체 몇 벌어치"가 들어 있는지 나온다. 이것이 GE이고, **한 위치를 덮는 서로 다른 분자 수의 상한**이다 [배경].
+- **ML 비유**: 모집단 크기 N. 시퀀싱은 이 N개 분자를 복원 추출하는 것이라, 아무리 많이 읽어도 서로 다른 분자는 N개를 넘지 못한다. 깊이를 N보다 키우면 같은 분자를 다시 뽑을 뿐이다 (중복).
+- **숫자로 보면** [해석, 계산]: cfDNA 10 ng → 10,000 pg / 3.3 ≈ **약 3,000 GE**. 위치 하나에 서로 다른 조각이 약 3,000개 있다는 뜻이다. TF 10⁻⁴면 그중 ctDNA는 0.3개, 종양 변이를 가진 조각은 그 절반(이형접합)인 0.15개다. 깊이를 30,000x로 올려도 이 0.15는 변하지 않는다.
+- **조금 더**: 건강한 사람 혈장의 cfDNA는 대략 mL당 수 ng이고, 사람·상황(운동, 염증, 수술 직후)에 따라 크게 다르다 [배경]. 그래서 채혈량(mL)이 표본 크기를 정한다. "깊이가 아니라 표본"(Day 1)의 숫자 버전이 이 항목이다.
+- **논문에서는**: [논문] MRD-EDGE는 혈장 1 mL의 cfDNA를 썼다 (Aarhus 코호트는 2 mL). 5 ng 이상이면 그대로, 5 ng 미만이면 PCR 7–10 사이클로 라이브러리를 만들었다 (Methods). Fragmentia-AI의 혈장 부피와 cfDNA 질량은 본문에서 찾지 못했다 (`확인 필요`, 보충자료). (처음 나온 곳: Day 3, MRD-EDGE Methods)
+- **더 보기**: [Snyder 2016 (PMC4715266)](https://pmc.ncbi.nlm.nih.gov/articles/PMC4715266/)
