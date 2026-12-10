@@ -50,6 +50,7 @@
 | Exome / exon (엑솜 / 엑손) | 유전자 중 단백질 설계도로 남는 부분(엑손)과 그 전체(엑솜). 유전체의 약 1~2% | | Day 2 질답 |
 | BED file (BED 파일) | 표적 구간을 참조 좌표로 적은 목록 (염색체, 시작, 끝) | 쿼리할 키 범위 목록 | Day 2 질답 |
 | CGP, comprehensive genomic profiling (포괄적 유전체 프로파일링) | 수백 개 암 유전자를 담은 큰 표적 패널. 치료 약 선택용 | | Day 2 질답 |
+| PCR, polymerase chain reaction (중합효소 연쇄 반응) | 가열·식힘·합성 사이클로 DNA를 2배씩 복사. 중복·복사 오류·GC 편향의 원인 | 행 복제 + 노이즈 주입 | Day 3 질답 |
 | PCR duplicate (PCR 중복) | 같은 분자가 PCR로 복사되어 여러 리드로 읽힌 것. 제거 대상 | 재시도로 중복 적재된 레코드 | Day 2 질답 |
 | UMI, unique molecular identifier (분자 바코드) | 복사 전 분자마다 붙이는 무작위 바코드. 중복 판별과 오류 보정에 씀 | 원본 레코드 ID | Day 2 질답 |
 | Base quality (염기 품질) | 시퀀서가 각 글자에 매긴 신뢰도 점수 | 관측별 confidence | MRD-EDGE |

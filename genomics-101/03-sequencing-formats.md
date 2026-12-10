@@ -16,6 +16,23 @@
 - **그림**: [Wikipedia: Illumina dye sequencing](https://www.Wikipedia.org/wiki/Illumina_sequencing) (단계별 그림, Commons 라이선스) · [Illumina SBS 영상](https://www.illumina.com/company/video-hub/fCd6B5HRaZ8.html)
 - **더 보기**: [Illumina NGS Tutorials](https://www.illumina.com/science/technology/next-generation-sequencing/beginners/tutorials.html)
 
+## PCR, polymerase chain reaction (중합효소 연쇄 반응)
+
+- **한 줄**: DNA 복사기. 사이클 한 번에 분자가 두 배가 된다. 시퀀서가 읽을 만큼 분자 수를 불리려고 라이브러리 준비 때 쓴다 [배경].
+- **한 사이클** (그림은 Day 3 질답):
+
+```
+① 가열 (약 95°C): 두 가닥이 떨어진다
+② 식힘 (약 60°C): 프라이머(짧은 시작 조각)가 양 끝 어댑터에 붙는다
+③ 72°C: 중합효소가 짝 글자(A-T, G-C)를 채워 가닥마다 새 짝을 만든다
+→ 분자 1개가 2개. n 사이클이면 2ⁿ개 (10 사이클 약 1,000개)
+```
+
+- **생기는 문제 셋**: (1) 중복: 리드는 늘지만 분자는 그대로다 (→ 아래 중복·UMI 항목). (2) 복사 오류: 효소가 가끔 글자를 틀린다. 복사본 일부에만 있으면 UMI 다수결로 지우지만, 첫 사이클 오류는 퍼진다. (3) 편향: GC가 많거나 긴 조각은 덜 복사돼 조각 분포가 실험마다 달라진다 (→ 07 GC content).
+- **ML 비유**: 행 복제(oversampling) + 복제 중 노이즈 주입. 정보는 늘지 않고 노이즈와 편향만 생긴다.
+- **논문에서는**: [논문] MRD-EDGE는 cfDNA 5 ng 미만이면 PCR 7–10 사이클로 라이브러리를 만들었다 (Methods). Fragmentia-AI ULP-WGS는 PCR-free 라이브러리다 (Methods). (처음 나온 곳: Day 3 질답)
+- **그림**: [Wikipedia: Polymerase chain reaction](https://en.wikipedia.org/wiki/Polymerase_chain_reaction) · [Commons: PCR.svg](https://commons.wikimedia.org/wiki/File:PCR.svg)
+
 ## Read and paired-end (리드와 paired-end)
 
 - **한 줄**: 리드(read)는 조각 하나를 한쪽 끝에서 읽은 문자열이다. paired-end는 같은 조각을 양 끝에서 한 번씩 읽어 리드 두 개(R1, R2)를 만든다.
